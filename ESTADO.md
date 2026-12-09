@@ -29,3 +29,11 @@
 - Diseño de publicación: mapa principal ocupa cerca del 80% de la primera pantalla en dos tamaños de iPhone emulado. Los detalles quedan al bajar, o al tocar «Ver relato». Escritorio conserva panel lateral. CSS propio sin añadir dependencias.
 - Nuevo ícono de huellas en 3D cinematográfico y variantes iOS/Android; no se usa pixel art.
 - Preparado v16: precaché aislado por subdirectorio, iconos y comprobaciones de PWA. La versión de ChatGPT no se modificó.
+
+## Mini escenas al llegar · v17 · 2026-12-09 · Bruno
+
+- Mini escenas WebP transparentes junto al marcador con un detalle propio para cada episodio. Las 35 estampas grandes y el orden quedan intactos.
+- Se conservan las miniaturas de Egipto y La pesca milagrosa aprobadas en el chat. Movimiento por escena: arena, oleaje, barca, respiración sutil, brillo, viento y otras variaciones; se respeta Reducir movimiento.
+- Las ilustraciones se vinculan por identificador bíblico estable. Los archivos se guardan con el número de parada aprobado; las pruebas comprueban los 35 mapeos.
+- El mapa busca espacio libre para no tapar el marcador, las huellas, las etiquetas ni los controles; la mini escena no capta pulsaciones. Se incluye en el caché sin Internet de la PWA.
+- Pruebas: `node tests/orden-biblico.cjs`, `node tests/mapa-contexto.cjs`, `node tests/mini-escenas.cjs`, `node tests/pages-pwa.cjs`. Siguiente paso después de publicar: revisar en iPhone físico para confirmar el rendimiento.

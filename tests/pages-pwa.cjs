@@ -9,6 +9,8 @@ const manifest=JSON.parse(fs.readFileSync('dist/manifest.webmanifest','utf8'));
 const sandbox=vm.createContext({URL,self:{registration:{scope:base},addEventListener(){}}});
 vm.runInContext(worker+"\nglobalThis.resources=assets; globalThis.cacheId=version;",sandbox);
 assert.equal(sandbox.resources.filter(x=>x.startsWith('./estampas/')).length,35);
+assert.equal(sandbox.resources.filter(x=>x.startsWith('./mini-escenas/')).length,35);
+assert.ok(sandbox.resources.some(x=>x.startsWith('./mini-escenas.js?v=')));
 const version=sandbox.cacheId.match(/v(\d+)$/)[1];
 assert.equal(manifest.start_url,'./');
 assert.equal(manifest.scope,'./');

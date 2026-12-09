@@ -18,7 +18,7 @@ for(const [region,ids] of active){
 }
 assert.ok(egyptNileLines.every(line=>line.length>10));
 const html=fs.readFileSync('dist/index.html','utf8'),app=fs.readFileSync('dist/app.js','utf8'),css=fs.readFileSync('dist/style.css','utf8');
-for(const id of ['open-historical-context','map-scene-open','map-scene-image','region-precision'])
+for(const id of ['open-historical-context','map-scene-image','region-precision'])
  assert.ok(html.includes('id="'+id+'"')&&app.includes("$('"+id+"')"));
 assert.ok(css.includes('prefers-reduced-motion:reduce'));
 assert.ok(app.includes('drawWaterMotion'));

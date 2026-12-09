@@ -25,8 +25,8 @@ const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d')
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=16';
-const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival'),tether=$('model-tether');
+relief.src='./relieve.webp?v=17';
+const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const scene=$('scene-image');
@@ -470,10 +470,10 @@ function areaOverlap(a,b){
 function layoutModel(){
   const [x,y]=point([events[selected].lon,events[selected].lat]);
   const visible=mode==='route'&&!travel&&camera.s>fitScale*1.24&&x>=13&&x<=w-13&&y>=20&&y<=h-51;
-  modelPanel.hidden=arrival.hidden=tether.hidden=!visible;
+  modelPanel.hidden=arrival.hidden=!visible;
   map.classList.toggle('at-stop',visible);
   if(!visible){modelPosition=null;return;}
-  const width=Math.min(245,Math.max(123,w*.35)),height=Math.round(width*.66);
+  const width=Math.min(196,Math.max(114,w*.35)),height=Math.round(width*.72);
   const candidateOffsets=[
     [30,25],[-width-30,25],[30,-height-23],[-width-30,-height-23],
     [-width/2,-height-34],[-width/2,34],[42,-height/2],[-width-42,-height/2]
@@ -497,22 +497,25 @@ function layoutModel(){
   const {x:left,y:top}=best;
   modelPanel.style.width=width+'px';modelPanel.style.height=height+'px';
   modelPanel.style.transform='translate('+left+'px,'+top+'px)';
-  const endX=Math.max(left+10,Math.min(left+width-10,x));
-  const endY=Math.max(top+10,Math.min(top+height-10,y));
-  tether.style.left=x+'px';tether.style.top=y+'px';
-  tether.style.width=Math.hypot(endX-x,endY-y)+'px';
-  tether.style.transform='rotate('+Math.atan2(endY-y,endX-x)+'rad)';
-  const changed=!modelPosition||modelPosition.width!==width||modelPosition.height!==height;
   modelPosition=best;
-  if(changed)refreshModel();
+  refreshModel();
 }
 function refreshModel(){
   if(!modelPosition||modelPanel.hidden)return;
-  const item=events[selected],art=String(item.art);
-  if(mapSceneImage.dataset.art===art)return;
-  mapSceneImage.dataset.art=art;
-  mapSceneImage.src=scene.src;
-  $('map-scene-open').setAttribute('aria-label','Ampliar escena: '+item.title);
+  const item=miniScenes.get(events[selected].art);
+  if(!item||mapSceneImage.dataset.src===item.src)return;
+  delete modelPanel.dataset.ready;
+  modelPanel.dataset.motion=item.motion;
+  mapSceneImage.dataset.src=item.src;
+  mapSceneImage.src=item.src;
+}
+mapSceneImage.addEventListener('load',()=>{
+  if(mapSceneImage.naturalWidth>0)modelPanel.dataset.ready='true';
+});
+mapSceneImage.addEventListener('error',()=>delete modelPanel.dataset.ready);
+if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>modelPanel.classList.toggle('mini-offscreen',!entry.isIntersecting))
+    .observe(map);
 }
 function drawRegionLabels(){
   for(const item of regions){
@@ -804,7 +807,7 @@ function openScene(){
   $('scene-title').textContent=events[selected].title;
   $('scene-dialog').showModal();
 }
-$('scene').onclick=$('map-scene-open').onclick=openScene;
+$('scene').onclick=openScene;
 for(const id of ['about','footer-about'])$(id).onclick=()=>{halt();$('about-dialog').showModal();};
 function zoom(factor,x=w/2,y=h*.46){
   cancelAnimationFrame(cameraFrame);

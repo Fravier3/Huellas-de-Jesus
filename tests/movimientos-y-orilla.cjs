@@ -17,6 +17,13 @@ for(let i=1;i<=events.length;i++){
     else assert.match(fx.color,/^#[0-9a-f]{3,8}$/i);
   }
 }
+for(const n of [1,2]){
+  const gesture=sceneMotion[n].effects.filter(fx=>fx.kind==='patch');
+  assert.ok(gesture.length>=2);
+  assert.ok(gesture.every(fx=>fx.seconds>=6&&fx.seconds<=8.5&&fx.delay<0),'gestos visibles y pausados #'+n);
+}
+const css=fs.readFileSync('dist/style.css','utf8');
+assert.match(css,/\.map\[data-mode="route"\]\.at-stop \.marker:not\(\.active\) \.marker-name\s*\{\s*opacity:\.24/);
 assert.ok(sceneMotion[3].effects.some(fx=>fx.kind==='patch'),'ropa de los Reyes Magos');
 assert.ok(sceneMotion[10].effects.some(fx=>fx.kind==='stream'),'vino en Caná');
 assert.ok(sceneMotion[27].effects.filter(fx=>fx.kind==='patch').length>=2,'ramas de Zaqueo');

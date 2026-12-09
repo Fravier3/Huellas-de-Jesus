@@ -1,43 +1,56 @@
 /* Coordenadas normalizadas a cada miniatura; el número corresponde a la parada aprobada. */
 const sceneMotion = {
   "1": {
-    "label": "El borde del manto de María se mueve suavemente",
+    "label": "El manto de María se abre un poco y José mueve la manga junto al pesebre",
     "effects": [
       {
         "kind": "patch",
-        "d": "M29 44 Q31 51 27 59 Q23 66 21 73 Q18 78 12 79 Q9 75 13 70 Q17 65 17 59 L21 51 Q25 48 29 44 Z",
-        "x": 28,
-        "y": 48,
+        "d": "M28 43 Q27 48 26 54 Q26 62 21 68 Q19 75 12 79 Q7 82 4 79 Q4 74 9 69 Q12 65 13 60 Q16 54 19 50 Q23 46 28 43 Z",
+        "x": 27,
+        "y": 47,
+        "dx": -1.7,
+        "dy": -0.5,
+        "angle": 6,
+        "seconds": 7.2,
+        "delay": -1.65
+      },
+      {
+        "kind": "patch",
+        "d": "M86 47 Q89 50 89 55 L86 61 Q83 62 84 64 Q82 69 78 69 L72 68 Q71 66 73 61 L75 56 Q77 47 86 47 Z",
+        "x": 86,
+        "y": 49,
         "dx": 0.8,
-        "dy": -1,
-        "angle": -3,
-        "seconds": 4.6
+        "dy": -1.1,
+        "angle": -6,
+        "seconds": 7.8,
+        "delay": -2.35
       }
     ]
   },
   "2": {
-    "label": "La manga de Simeón acompaña el leve movimiento de sus brazos",
+    "label": "Simeón mece el antebrazo bajo el Niño y se mueve el borde del vestido de María",
     "effects": [
       {
         "kind": "patch",
-        "d": "M53 35 Q56 36 59 35 L60 45 L56 48 Q53 51 50 49 L49 43 Z",
-        "x": 58,
+        "d": "M46 35 Q49 35 51 33 Q54 31 56 32 L56 37 Q56 40 55 45 Q53 50 51 51 L46 50 Q44 49 44 45 L44 41 Q44 37 46 35 Z",
+        "x": 45,
         "y": 36,
-        "dx": 0.5,
-        "dy": -0.8,
-        "angle": -3.2,
-        "seconds": 4.2
+        "dx": 2.6,
+        "dy": -0.4,
+        "angle": -5.6,
+        "seconds": 6.9,
+        "delay": -1.8
       },
       {
         "kind": "patch",
-        "d": "M49 48 L55 50 L55 55 Q54 65 52 70 L47 70 Q49 61 48 53 Z",
-        "x": 51,
-        "y": 49,
-        "dx": -0.5,
-        "dy": 0.3,
-        "angle": 2.6,
-        "seconds": 4.2,
-        "delay": 0.1
+        "d": "M29 61 Q28 65 28 71 Q26 80 22 86 Q16 89 11 86 L9 83 Q11 78 16 75 Q17 71 19 69 Q23 63 29 61 Z",
+        "x": 27,
+        "y": 63,
+        "dx": -1.7,
+        "dy": -0.2,
+        "angle": 5.7,
+        "seconds": 7.6,
+        "delay": -2.05
       }
     ]
   },

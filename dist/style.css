@@ -84,6 +84,17 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;pa
 }
 
 .map{isolation:isolate}
+/* Focus the paper tags only; the route canvas, terrain labels and dots stay opaque. */
+.map[data-mode="route"].at-stop .marker:not(.active) .marker-name{
+  opacity:.24;
+  box-shadow:none;
+}
+.map[data-mode="route"].at-stop .marker:not(.active):is(:hover,:focus-visible) .marker-name{
+  opacity:1;
+}
+@media(prefers-reduced-motion:no-preference){
+  .map[data-mode="route"] .marker-name{transition:opacity .24s ease}
+}
 .markers{z-index:4}
 .map-tools,.compass,.map-key,.scene-controls,.arrival,.player,.map-scale{z-index:5}
 /* Escenas del camino: el movimiento va sobre la parte correspondiente de la imagen. */

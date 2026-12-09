@@ -25,7 +25,7 @@ const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d')
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=19';
+relief.src='./relieve.webp?v=20';
 const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -705,13 +705,18 @@ function fit(){
 }
 function resize(){
   const {width,height}=map.getBoundingClientRect();
+  if(width<1||height<1)return;
+  const firstSize=!w||!h;
   const wasFit=Math.abs(camera.s-fitScale)<.1;
   w=width;h=height;
   pixelRatio=Math.min(devicePixelRatio||1,2);
   canvas.width=waterSurface.width=liveTrail.width=Math.round(w*pixelRatio);
   canvas.height=waterSurface.height=liveTrail.height=Math.round(h*pixelRatio);
   fitScale=Math.min(w/(2.68*aspect),(h-86)/2.54);
-  if(wasFit)fit();else paint();
+  // Start at Belén without an initial jump. «Ver mapa completo» still opens the atlas.
+  if(firstSize&&mode==='route')focusStop(true);
+  else if(wasFit)fit();
+  else paint();
   refreshModel();
 }
 function animateCamera(target,duration=590){
@@ -729,12 +734,25 @@ function animateCamera(target,duration=590){
   }
   cameraFrame=requestAnimationFrame(shift);
 }
-function focusStop(){
+function focusStop(immediate=false){
   const item=events[selected];
   const localScale=Math.min(w/.52,h/.40,1550);
-  animateCamera({x:item.lon,y:item.lat,s:Math.max(fitScale*1.7,localScale)});
+  const target={x:item.lon,y:item.lat,s:Math.max(fitScale*1.7,localScale)};
+  if(immediate){
+    cancelAnimationFrame(cameraFrame);
+    Object.assign(camera,target);
+    paint();
+  }else{
+    animateCamera(target,selected<2?850:590);
+  }
 }
-function frameLeg(line){
+function stopHoldTime(){
+  const speed=speedOptions[speedIndex];
+  if(selected===0)return Math.max(4500,6800/speed);
+  if(selected===1)return Math.max(4200,6200/speed);
+  return Math.max(2400,4400/speed);
+}
+function frameLeg(line,delay){
   let west=Infinity,east=-Infinity,north=-Infinity,south=Infinity;
   for(const [lon,lat] of line){
     west=Math.min(west,lon);east=Math.max(east,lon);
@@ -751,7 +769,7 @@ function frameLeg(line){
     x:(west+east)/2-(left+right-w)/(2*aspect*scale),
     y:(north+south)/2+((top+bottom)/2-h*.46)/scale,
     s:scale
-  },390);
+  },delay);
 }
 function updatePlay(){
   const mode=playing?'pause':selected===last?'restart':'play';
@@ -766,13 +784,15 @@ function walk(){
   if(selected===last){halt();return;}
   const line=legs[selected];
   const distance=line.slice(1).reduce((sum,[x,y],i)=>sum+Math.hypot((x-line[i][0])*aspect,y-line[i][1]),0);
-  const duration=Math.max(650,Math.min(3500,820+distance*1850));
+  const intro=selected<2;
+  const panTime=intro?650:390;
+  const duration=Math.max(intro?1750:650,Math.min(3500,820+distance*1850));
   if(!travel)travel={index:selected,amount:0};
   layoutModel();
   const discrete=reduced.matches;
   const interval=145;
   if(w<700)cancelAnimationFrame(waterFrame);
-  frameLeg(line);
+  frameLeg(line,panTime);
   let previous=0;
   function advance(now){
     if(!playing||!travel)return;
@@ -789,7 +809,7 @@ function walk(){
     paintTravel();
     if(discrete)wait=setTimeout(()=>advance(performance.now()),interval);
     else raf=requestAnimationFrame(advance);
-  },discrete?0:390);
+  },discrete?0:panTime);
 }
 function arrive(){
   travel=null;select(selected+1,true);
@@ -797,7 +817,7 @@ function arrive(){
     arrivalPaused=selected!==last;
     halt();return;
   }
-  wait=setTimeout(walk,Math.max(2400,4400/speedOptions[speedIndex]));
+  wait=setTimeout(walk,stopHoldTime());
 }
 function jump(index){
   arrivalPaused=false;halt();travel=null;select(index,true);
@@ -806,7 +826,7 @@ $('play').addEventListener('click',()=>{
   if(playing){halt();return;}
   if(selected===last){travel=null;select(0);fit();}
   arrivalPaused=false;playing=true;updatePlay();
-  if(!travel && selected===0){focusStop();wait=setTimeout(walk,1200);}
+  if(!travel && selected===0){focusStop(true);wait=setTimeout(walk,stopHoldTime());}
   else walk();
 });
 $('speed').addEventListener('click',()=>{

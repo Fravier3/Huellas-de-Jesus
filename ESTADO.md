@@ -50,3 +50,11 @@
 - Cafarnaúm (#13) y el llamado a Mateo (#15) usan anclajes ilustrativos en tierra cerca de la costa. No se movieron las cinco paradas dibujadas sobre el lago con episodios relacionados con el agua. No cambió el orden.
 - Ajuste propio «Sobre el mapa → Animar escenas del camino», activado incluso con Reducir movimiento en el sistema, y pausa cuando el mapa no está a la vista. Los efectos también están disponibles sin conexión.
 - Verificar con `node tests/movimientos-y-orilla.cjs` y las pruebas anteriores. Siguiente paso: comprobar la animación en un iPhone físico.
+
+
+## Foco y ritmo de las primeras escenas · v20 · 2026-12-09 · Bruno
+
+- La app empieza enfocada en Belén y muestra su escena animada sin esperar a que se pulse Reproducir. En la reproducción, Belén y la Presentación se ven más tiempo y las dos primeras transiciones de cámara se suavizan.
+- Belén: movimiento más visible en el manto de María y la manga de José. Presentación: brazo y tela de Simeón y manto de María. No se cambia ninguna estampa.
+- Solo se atenúan las etiquetas blancas de paradas que no están activas cuando la vista enfoca una parada. La etiqueta activa, los puntos, el texto geográfico y las huellas no se atenúan. El mapa completo y Explorar regiones mantienen su tratamiento anterior.
+- Pruebas automáticas: `node tests/movimientos-y-orilla.cjs`, junto con las pruebas de orden y PWA. Siguiente paso: revisión visual en un iPhone físico.

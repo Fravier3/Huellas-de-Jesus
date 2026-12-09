@@ -1,56 +1,78 @@
 /* Coordenadas normalizadas a cada miniatura; el número corresponde a la parada aprobada. */
 const sceneMotion = {
   "1": {
-    "label": "El manto de María se abre un poco y José mueve la manga junto al pesebre",
+    "label": "El borde del manto de María ondea y José mueve la manga junto al pesebre",
     "effects": [
       {
         "kind": "patch",
-        "d": "M28 43 Q27 48 26 54 Q26 62 21 68 Q19 75 12 79 Q7 82 4 79 Q4 74 9 69 Q12 65 13 60 Q16 54 19 50 Q23 46 28 43 Z",
+        "cutout": true,
+        "d": "M29 45 Q24 49 20 50 Q15 55 13 61 Q11 67 5 72 Q3 75 5 80 Q12 84 19 78 Q25 75 28 70 Q22 67 25 57 L29 45 Z",
         "x": 27,
-        "y": 47,
-        "dx": -1.7,
-        "dy": -0.5,
-        "angle": 6,
-        "seconds": 7.2,
-        "delay": -1.65
+        "y": 48,
+        "dx": -5.7,
+        "dy": -3.7,
+        "angle": 10,
+        "seconds": 2.9,
+        "delay": -0.42
       },
       {
         "kind": "patch",
-        "d": "M86 47 Q89 50 89 55 L86 61 Q83 62 84 64 Q82 69 78 69 L72 68 Q71 66 73 61 L75 56 Q77 47 86 47 Z",
-        "x": 86,
-        "y": 49,
-        "dx": 0.8,
-        "dy": -1.1,
-        "angle": -6,
-        "seconds": 7.8,
-        "delay": -2.35
+        "d": "M85 43 Q91 47 90 54 Q88 59 85 61 L82 68 L73 68 Q71 66 73 61 L75 55 Q78 48 85 43 Z",
+        "x": 85,
+        "y": 48,
+        "dx": 2.6,
+        "dy": -4.2,
+        "angle": -10,
+        "seconds": 3.4,
+        "delay": -0.56
+      },
+      {
+        "kind": "glint",
+        "x": 44,
+        "y": 65,
+        "r": 3.4,
+        "soft": true,
+        "color": "#ffca7e",
+        "seconds": 2.25,
+        "delay": -0.65
       }
     ]
   },
   "2": {
-    "label": "Simeón mece el antebrazo bajo el Niño y se mueve el borde del vestido de María",
+    "label": "La tela de Simeón y el manto azul de María se mecen al presentar al Niño",
     "effects": [
       {
         "kind": "patch",
-        "d": "M46 35 Q49 35 51 33 Q54 31 56 32 L56 37 Q56 40 55 45 Q53 50 51 51 L46 50 Q44 49 44 45 L44 41 Q44 37 46 35 Z",
-        "x": 45,
-        "y": 36,
-        "dx": 2.6,
-        "dy": -0.4,
-        "angle": -5.6,
-        "seconds": 6.9,
-        "delay": -1.8
+        "cutout": true,
+        "d": "M31 49 Q26 54 23 61 Q23 67 19 71 Q17 74 13 80 Q12 84 17 87 Q19 89 26 87 Q32 84 35 78 Q28 74 29 66 L33 55 Z",
+        "x": 32,
+        "y": 53,
+        "dx": -4.8,
+        "dy": -2.5,
+        "angle": 9,
+        "seconds": 3.05,
+        "delay": -0.78
       },
       {
         "kind": "patch",
-        "d": "M29 61 Q28 65 28 71 Q26 80 22 86 Q16 89 11 86 L9 83 Q11 78 16 75 Q17 71 19 69 Q23 63 29 61 Z",
-        "x": 27,
-        "y": 63,
-        "dx": -1.7,
-        "dy": -0.2,
-        "angle": 5.7,
-        "seconds": 7.6,
-        "delay": -2.05
+        "d": "M47 31 Q50 31 51 32 L56 32 L58 36 Q56 40 54 44 L54 50 L51 52 Q46 52 44 48 L44 42 Q45 36 47 31 Z",
+        "x": 47,
+        "y": 46,
+        "dx": 2.8,
+        "dy": -5.2,
+        "angle": -8,
+        "seconds": 3.25,
+        "delay": -0.45
+      },
+      {
+        "kind": "glint",
+        "x": 63,
+        "y": 29,
+        "r": 3.1,
+        "soft": true,
+        "color": "#fff2be",
+        "seconds": 2.75,
+        "delay": -0.78
       }
     ]
   },

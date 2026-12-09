@@ -25,7 +25,7 @@ const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d')
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=20';
+relief.src='./relieve.webp?v=21';
 const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -34,6 +34,15 @@ const miniMotionKey='huellas-mini-motion';
 try{miniMotion.checked=localStorage.getItem(miniMotionKey)!=='off';}catch{}
 function syncMiniMotion(){
   map.classList.toggle('mini-motion-off',!miniMotion.checked);
+  syncNativeSceneMotion();
+}
+function syncNativeSceneMotion(){
+  if(!mapSceneMotion.classList.contains('mini-has-cutouts'))return;
+  if(miniMotion.checked&&!modelPanel.hidden&&!document.hidden&&!modelPanel.classList.contains('mini-offscreen')){
+    mapSceneMotion.unpauseAnimations?.();
+  }else{
+    mapSceneMotion.pauseAnimations?.();
+  }
 }
 miniMotion.addEventListener('change',()=>{
   syncMiniMotion();
@@ -483,8 +492,8 @@ function layoutModel(){
   const visible=mode==='route'&&!travel&&camera.s>fitScale*1.24&&x>=13&&x<=w-13&&y>=20&&y<=h-51;
   modelPanel.hidden=arrival.hidden=!visible;
   map.classList.toggle('at-stop',visible);
-  if(!visible){modelPosition=null;return;}
-  const width=Math.min(196,Math.max(114,w*.35)),height=Math.round(width*.72);
+  if(!visible){modelPosition=null;syncNativeSceneMotion();return;}
+  const width=Math.min(196,Math.max(selected<2?150:114,w*.35)),height=Math.round(width*.72);
   const candidateOffsets=[
     [30,25],[-width-30,25],[30,-height-23],[-width-30,-height-23],
     [-width/2,-height-34],[-width/2,34],[42,-height/2],[-width-42,-height/2]
@@ -510,7 +519,7 @@ function layoutModel(){
   modelPanel.style.transform='translate('+left+'px,'+top+'px)';
   const geometryChanged=!modelPosition||best.width!==modelPosition.width||best.height!==modelPosition.height;
   modelPosition=best;
-  if(geometryChanged)sizeSceneMotion(mapSceneMotion,modelPosition,mapSceneImage);
+  if(geometryChanged){sizeSceneMotion(mapSceneMotion,modelPosition,mapSceneImage);syncNativeSceneMotion();}
   refreshModel();
 }
 function refreshModel(){
@@ -519,6 +528,7 @@ function refreshModel(){
   if(!item||mapSceneImage.dataset.src===item.src)return;
   delete modelPanel.dataset.ready;
   mapSceneMotion.replaceChildren();
+  mapSceneMotion.classList.remove('mini-has-cutouts');
   delete mapSceneMotion.dataset.label;
   modelPanel.dataset.motion=item.motion;
   mapSceneImage.dataset.src=item.src;
@@ -531,13 +541,17 @@ mapSceneImage.addEventListener('load',()=>{
   const number=Number(current.src.match(/(\d+)\.webp$/)[1]);
   if(modelPosition)sizeSceneMotion(mapSceneMotion,modelPosition,mapSceneImage);
   renderSceneMotion(mapSceneMotion,sceneMotion[number],mapSceneImage.src);
+  syncNativeSceneMotion();
   modelPanel.dataset.ready='true';
 });
 mapSceneImage.addEventListener('error',()=>delete modelPanel.dataset.ready);
 if('IntersectionObserver' in window){
-  new IntersectionObserver(([entry])=>modelPanel.classList.toggle('mini-offscreen',!entry.isIntersecting))
-    .observe(map);
+  new IntersectionObserver(([entry])=>{
+    modelPanel.classList.toggle('mini-offscreen',!entry.isIntersecting);
+    syncNativeSceneMotion();
+  }).observe(map);
 }
+document.addEventListener('visibilitychange',syncNativeSceneMotion);
 function drawRegionLabels(){
   for(const item of regions){
     const button=regionButtons.get(item.id);
@@ -748,7 +762,7 @@ function focusStop(immediate=false){
 }
 function stopHoldTime(){
   const speed=speedOptions[speedIndex];
-  if(selected===0)return Math.max(4500,6800/speed);
+  if(selected===0)return Math.max(1850,2850/speed);
   if(selected===1)return Math.max(4200,6200/speed);
   return Math.max(2400,4400/speed);
 }

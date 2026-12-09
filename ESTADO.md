@@ -58,3 +58,11 @@
 - Belén: movimiento más visible en el manto de María y la manga de José. Presentación: brazo y tela de Simeón y manto de María. No se cambia ninguna estampa.
 - Solo se atenúan las etiquetas blancas de paradas que no están activas cuando la vista enfoca una parada. La etiqueta activa, los puntos, el texto geográfico y las huellas no se atenúan. El mapa completo y Explorar regiones mantienen su tratamiento anterior.
 - Pruebas automáticas: `node tests/movimientos-y-orilla.cjs`, junto con las pruebas de orden y PWA. Siguiente paso: revisión visual en un iPhone físico.
+
+
+## Movimiento visible en Belén y el Templo · v21 · 2026-12-09 · Bruno
+
+- En las dos primeras Escenas del camino el borde del manto es una capa separada. La parte que se mueve conserva el manto base debajo como fondo de tela; se reforzó el movimiento de las mangas. La ilustración inferior y los archivos originales no se modificaron.
+- Se amplió un poco la miniatura de ambas paradas en móvil y se acortó Belén a 2.85 segundos a velocidad normal. Se mantiene la duración de las demás y el ritmo suave de la cámara.
+- La rotación interna usa animación nativa SVG con pausa fuera de vista y cuando se desactiva el ajuste «Animar escenas del camino».
+- Próximo paso: revisar en el iPhone físico si se desea confirmar la diferencia en la pantalla donde se observó el problema.

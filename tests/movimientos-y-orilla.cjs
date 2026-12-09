@@ -20,7 +20,8 @@ for(let i=1;i<=events.length;i++){
 for(const n of [1,2]){
   const gesture=sceneMotion[n].effects.filter(fx=>fx.kind==='patch');
   assert.ok(gesture.length>=2);
-  assert.ok(gesture.every(fx=>fx.seconds>=6&&fx.seconds<=8.5&&fx.delay<0),'gestos visibles y pausados #'+n);
+  assert.ok(gesture.some(fx=>fx.cutout&&Math.hypot(fx.dx,fx.dy)>5&&fx.angle>=9),'tela visiblemente separada #'+n);
+  assert.ok(gesture.every(fx=>fx.seconds>=2.6&&fx.seconds<=3.7&&fx.delay<0),'movimiento perceptible al llegar #'+n);
 }
 const css=fs.readFileSync('dist/style.css','utf8');
 assert.match(css,/\.map\[data-mode="route"\]\.at-stop \.marker:not\(\.active\) \.marker-name\s*\{\s*opacity:\.24/);

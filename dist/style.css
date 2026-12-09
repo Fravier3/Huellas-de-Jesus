@@ -84,16 +84,11 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;pa
 }
 
 .map{isolation:isolate}
-/* Focus the paper tags only; the route canvas, terrain labels and dots stay opaque. */
-.map[data-mode="route"].at-stop .marker:not(.active) .marker-name{
-  opacity:.24;
-  box-shadow:none;
-}
-.map[data-mode="route"].at-stop .marker:not(.active):is(:hover,:focus-visible) .marker-name{
-  opacity:1;
-}
+/* Dim other stops, not the chart or the footprint trail painted on the canvas. */
+.map[data-mode="route"].at-stop .marker:not(.active){opacity:.24}
+.map[data-mode="route"].at-stop .marker:not(.active):is(:hover,:focus-visible){opacity:1}
 @media(prefers-reduced-motion:no-preference){
-  .map[data-mode="route"] .marker-name{transition:opacity .24s ease}
+  .map[data-mode="route"] .marker{transition:opacity .24s ease}
 }
 .markers{z-index:4}
 .map-tools,.compass,.map-key,.scene-controls,.arrival,.player,.map-scale{z-index:5}
@@ -130,10 +125,19 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;pa
 .region-summary .region-precision{font-size:.84rem;margin:8px 0;color:#526359;line-height:1.38}
 .place-marker[data-kind=site]{border-color:#726960;color:#593b3d}
 .place-marker[data-kind=zone]{border:1px dashed #5c6958;background:#f4f6e7e8;color:#3b513d}
-.arrival{position:absolute;right:57px;top:15px;padding:7px 11px;max-width:min(310px,44%);background:#fcfbf1f2;border:1px solid #d6d7c1;border-radius:7px;color:#31433a;box-shadow:0 2px 8px #273b2722;pointer-events:none}
+.arrival{
+ position:absolute;left:50%;top:var(--arrival-y,110px);transform:translateX(-50%);
+ width:max-content;max-width:min(460px,calc(100% - 28px));padding:6px 12px 7px;
+ text-align:center;color:#1e3530;pointer-events:none;
+ background:linear-gradient(90deg,#fff9eb38,#fff8e7bc 14% 86%,#fff9eb38);
+ border-radius:8px;
+}
 .arrival span,.arrival strong{display:block}
-.arrival span{color:#865337;font-size:11px;font-weight:600;line-height:1.2}
-.arrival strong{font-size:14px;font-weight:650;line-height:1.23;margin-top:2px}
+.arrival span{color:#623d26;font-size:11px;font-weight:750;line-height:1.2}
+.arrival strong{
+ font:700 clamp(1.0625rem,4.8vw,1.375rem)/1.14 var(--display);margin-top:2px;
+ text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 0 3px #fff9edb3
+}
 #stop-mode{width:41px;min-width:41px;height:37px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;color:#3d5148}
 #stop-mode[aria-pressed=true]{background:#e1ece0;border-color:#789877;color:#204c37}
 #stop-mode .icon{width:17px;height:17px}
@@ -164,8 +168,6 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;pa
 #discovery-feedback{font-size:13px;color:#365849;margin:7px 0 0}
 #discovery-feedback:empty{display:none}
 @media(max-width:700px){
-  .arrival{top:83px;left:8px;right:auto;max-width:63%;padding:5px 7px}
-  .arrival strong{font-size:12px}
   .player{gap:6px}.play{min-width:92px;padding-inline:8px}
   #speed{min-width:38px;padding:5px}
   #stop-mode{width:33px;min-width:33px;height:34px}
@@ -258,7 +260,7 @@ footer{padding:12px 2px 14px}
 footer button{min-height:44px}
 
 /* Opaque, compact map instruments echo a printed chart, not a floating dashboard. */
-.map-key,.scene-controls button,.map-tools,.player,.arrival{
+.map-key,.scene-controls button,.map-tools,.player{
  background:#fffaf0;color:var(--ink);border-color:#c9c7b6
 }
 .map-key,.scene-controls button,.map-tools,.player{
@@ -334,7 +336,6 @@ dialog{
  .scene-controls{top:47px;left:9px}
  .scene-controls button{padding-inline:8px;min-height:44px}
  .scene-controls .icon{width:15px;height:15px}
- .arrival{top:98px;left:9px;max-width:68%;min-width:0}
  .player{left:8px;right:8px;bottom:8px;gap:6px;padding:6px}
  .play{min-width:88px;padding:0 7px;gap:5px;font-size:12px}
  .play .icon{height:15px;width:15px}
@@ -350,6 +351,10 @@ dialog{
  .play{min-width:44px}
 }
 @media(max-height:500px) and (min-width:568px) and (max-width:1000px) and (orientation:landscape){
+ /* The active pin already names the place; give shorter screens that line back. */
+ .arrival{max-width:min(435px,68%);padding-block:5px}
+ .arrival span{display:none}
+ .arrival strong{font-size:1.125rem;margin:0}
  .workspace{display:block;height:auto;min-height:0;overflow:visible;background:none;border:0;border-radius:0;box-shadow:none}
  .map{height:clamp(275px,calc(100svh - 106px),400px);border:1px solid var(--chrome-line);border-radius:9px}
  .story{margin-top:14px;border:1px solid var(--chrome-line);border-radius:8px;background:var(--white)}

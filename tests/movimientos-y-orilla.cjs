@@ -31,7 +31,7 @@ fold(pixels,20,20,{x:25,y:50,rx:40,ry:45,dx:7,dy:4,light:.3})(output,1.35);
 assert.notDeepEqual(pixels,output);
 for(let i=0;i<pixels.length;i+=4)if(pixels[i]===178)assert.deepEqual(output.slice(i,i+4),pixels.slice(i,i+4),'no mueve píxeles de piel ni ropa cálida');
 const css=fs.readFileSync('dist/style.css','utf8');
-assert.match(css,/\.map\[data-mode="route"\]\.at-stop \.marker:not\(\.active\) \.marker-name\s*\{\s*opacity:\.24/);
+assert.match(css,/\.map\[data-mode="route"\]\.at-stop \.marker:not\(\.active\)\s*\{\s*opacity:\.24/);
 assert.ok(sceneMotion[3].effects.some(fx=>fx.kind==='patch'),'ropa de los Reyes Magos');
 assert.ok(sceneMotion[10].effects.some(fx=>fx.kind==='stream'),'vino en Caná');
 assert.ok(sceneMotion[27].effects.filter(fx=>fx.kind==='patch').length>=2,'ramas de Zaqueo');

@@ -26,7 +26,7 @@ const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d')
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=24';
+relief.src='./relieve.webp?v=25';
 const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -494,6 +494,32 @@ function areaOverlap(a,b){
   return Math.max(0,Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x))
     *Math.max(0,Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y));
 }
+function mapBox(el,padding=0){
+  return {x:el.offsetLeft-padding,y:el.offsetTop-padding,width:el.offsetWidth+padding*2,height:el.offsetHeight+padding*2};
+}
+function layoutArrival(controls,anchor){
+  const width=arrival.offsetWidth,height=arrival.offsetHeight;
+  const x=(map.clientWidth-width)/2;
+  const preferred=controls[2].y+controls[2].height+7;
+  const bottom=Math.min(h-height-8,controls[0].y-height-6);
+  let best=null;
+  // Center the title, then choose a strip with room for both the title and the route.
+  for(let y=9;y<=bottom;y+=4){
+    const box={x,y,width,height};
+    if(areaOverlap(box,anchor)||controls.some(control=>areaOverlap(box,control)))continue;
+    let steps=0;
+    for(const [px,py] of routeSamples){
+      if(px>x-5&&px<x+width+5&&py>y-5&&py<y+height+5&&++steps>=12)break;
+    }
+    let score=Math.abs(y-preferred)*.72+steps*1.6;
+    for(const marker of markerBounds)score+=areaOverlap(box,marker)*.012;
+    for(const label of atlasLabelBounds)score+=areaOverlap(box,label)*.008;
+    if(!best||score<best.score)best={...box,score};
+  }
+  if(!best){arrival.hidden=true;return null;}
+  arrival.style.setProperty('--arrival-y',best.y+'px');
+  return best;
+}
 function layoutModel(){
   const [x,y]=point([events[selected].lon,events[selected].lat]);
   const visible=mode==='route'&&!travel&&camera.s>fitScale*1.24&&x>=13&&x<=w-13&&y>=20&&y<=h-51;
@@ -506,10 +532,10 @@ function layoutModel(){
     [-width/2,-height-34],[-width/2,34],[42,-height/2],[-width-42,-height/2]
   ];
   const bound=(value,max)=>Math.max(8,Math.min(max-8,value));
-  const controls=[arrival,$('player'),$('map-key'),$('scene-controls'),map.querySelector('.map-tools'),map.querySelector('.compass'),$('scale')].map(el=>({
-    x:el.offsetLeft-4,y:el.offsetTop-4,width:el.offsetWidth+8,height:el.offsetHeight+8
-  }));
-  const anchor={x:x-22,y:y-21,width:44,height:42};
+  const controls=[$('player'),$('map-key'),$('scene-controls'),map.querySelector('.map-tools'),map.querySelector('.compass'),$('scale')].map(el=>mapBox(el,4));
+  const anchor={x:x-23,y:y-23,width:46,height:46};
+  const caption=layoutArrival(controls,anchor);
+  if(caption)controls.push({x:caption.x-4,y:caption.y-4,width:caption.width+8,height:caption.height+8});
   let best=null;
   for(const [dx,dy] of candidateOffsets){
     const card={x:bound(x+dx,w-width),y:bound(y+dy,h-height),width,height};

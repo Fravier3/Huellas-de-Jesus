@@ -85,3 +85,9 @@
 - Los marcadores agrupados ya no muestran números: usan huellas como los demás. Al tocarlos conservan el menú con todas sus paradas. Los números siguen en el progreso general y en la lista.
 - Reproducción: una cámara continua se aleja para mostrar cada tramo, mantiene el mapa abierto mientras aparecen las huellas y se acerca progresivamente a la parada. Al llegar no se dispara un segundo zoom brusco. Se conservan la duración de las paradas, las 35 estampas, las ubicaciones y sus mini escenas.
 - El control manual de cámara detiene la reproducción; pausa y reanudación del botón conservan el punto del tramo. Las transiciones automáticas usan un zoom más moderado en tramos cortos cuando el dispositivo pide Reducir movimiento.
+
+## Enfoque visual de la parada · v25 · 2026-12-09 · Bruno
+
+- Al enfocar una parada, tanto los círculos verdes con huellas como las etiquetas blancas de las demás paradas quedan al 24 %. El marcador activo, las huellas del trayecto y el texto geográfico conservan su contraste. Los marcadores siguen siendo operables y recuperan contraste con ratón o foco de teclado.
+- El título del episodio activo es más grande y se centra sobre el mapa con un fondo crema translúcido. Busca un espacio libre sin tapar el marcador activo ni los controles. El mapa completo, Explorar regiones, las estampas, el recorrido y su cámara no cambian.
+- Probadas las 35 paradas en tamaño de iPhone, móvil compacto, paisaje y escritorio en Chromium, además de la reproducción y recarga offline. Siguiente paso: revisión visual en iPhone físico.

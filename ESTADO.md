@@ -72,3 +72,9 @@
 
 - Se eliminó el recorte superpuesto que dejaba dos manos visibles en el Nacimiento. Ahora se deforma suavemente el color y la textura de los pliegues azules dentro de una sola imagen en Belén y en la Presentación. Los rostros, las manos y el contorno original quedan fijos.
 - Sigue funcionando sin internet y se pausa con el ajuste propio o cuando la escena no está a la vista. Belén conserva la pausa de 2.85 s a 1×; no se cambió el ritmo ni la ilustración original.
+
+
+## Pliegues de José en Belén · v23 · 2026-12-09 · Bruno
+
+- Por petición de Francisco, en Belén también se mueven los pliegues ocres del hombro y la manga de José. El recorte lógico está limitado a la tela: las manos, la cara y la silueta conservan los píxeles originales y no se superponen imágenes.
+- Se mantuvo el movimiento azul de María y su reproducción sin conexión. No se modificaron las otras estampas, el mapa ni la pausa de Belén.

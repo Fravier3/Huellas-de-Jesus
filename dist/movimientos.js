@@ -1,17 +1,69 @@
 /* Coordenadas normalizadas a cada miniatura; el número corresponde a la parada aprobada. */
 const sceneMotion = {
   "1": {
-    "label": "Ondean los pliegues del manto azul de María",
-    "fabric": {
-      "x": 18,
-      "y": 66,
-      "rx": 16,
-      "ry": 24,
-      "dx": 7.3,
-      "dy": 3.8,
-      "light": 0.28,
-      "seconds": 2.9
-    },
+    "label": "Se mueven los pliegues del manto azul de María y de la túnica ocre de José",
+    "fabric": [
+      {
+        "x": 18,
+        "y": 66,
+        "rx": 16,
+        "ry": 24,
+        "dx": 7.3,
+        "dy": 3.8,
+        "light": 0.28,
+        "seconds": 2.9
+      },
+      {
+        "x": 82,
+        "y": 45,
+        "rx": 11,
+        "ry": 16,
+        "clip": [
+          [
+            73,
+            31
+          ],
+          [
+            78,
+            29
+          ],
+          [
+            84,
+            34
+          ],
+          [
+            89,
+            43
+          ],
+          [
+            90,
+            53
+          ],
+          [
+            87,
+            56
+          ],
+          [
+            80,
+            54
+          ],
+          [
+            76,
+            50
+          ],
+          [
+            73,
+            44
+          ]
+        ],
+        "palette": "ochre",
+        "dx": 6.2,
+        "dy": 4.1,
+        "light": 0.27,
+        "seconds": 3.4,
+        "phase": 0.7
+      }
+    ],
     "effects": []
   },
   "2": {

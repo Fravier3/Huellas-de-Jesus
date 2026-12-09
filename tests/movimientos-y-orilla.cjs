@@ -18,7 +18,9 @@ for(let i=1;i<=events.length;i++){
   }
 }
 for(const n of [1,2]){
-  assert.ok(sceneMotion[n].fabric.light>.2);
+  const regions=[sceneMotion[n].fabric].flat();
+  assert.ok(regions.every(x=>x.light>.2));
+  if(n===1)assert.deepEqual(regions.map(x=>x.palette||'blue'),['blue','ochre']);
   assert.equal(sceneMotion[n].effects.length,0,'sin piezas de ropa/manos superpuestas #'+n);
 }
 const fold=vm.runInNewContext(fs.readFileSync('dist/tela.js','utf8')+'\nfabricPixels');
@@ -51,5 +53,12 @@ for(const i of [13,15])assert.equal(inWater([events[i-1].lon,events[i-1].lat]),f
 for(let i=1;i<=2;i++){
   const [a,b]=[judeanHillRoute[i-1],judeanHillRoute[i]];
   for(let p=0;p<=1;p+=.01)assert.equal(inWater([a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p]),false);
+}
+const jose=pixels.slice();
+fold(pixels,20,20,{x:74,y:47,rx:25,ry:32,clip:[[55,24],[95,24],[95,66],[55,66]],palette:'ochre',dx:7,dy:4,light:.3})(jose,1.35);
+assert.notDeepEqual(pixels,jose);
+for(let i=0;i<pixels.length;i+=4){
+  const x=((i/4)%20)*5,y=Math.floor(i/4/20)*5;
+  if(x<55||x>95||y<24||y>=66)assert.deepEqual(jose.slice(i,i+4),pixels.slice(i,i+4),'no afecta cuerpo fuera del manto');
 }
 console.log('35 movimientos internos; Cafarnaúm y Mateo en tierra; cinco paradas vinculadas al lago intactas.');

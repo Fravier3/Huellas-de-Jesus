@@ -1,80 +1,32 @@
 /* Coordenadas normalizadas a cada miniatura; el número corresponde a la parada aprobada. */
 const sceneMotion = {
   "1": {
-    "label": "El borde del manto de María ondea y José mueve la manga junto al pesebre",
-    "effects": [
-      {
-        "kind": "patch",
-        "cutout": true,
-        "d": "M29 45 Q24 49 20 50 Q15 55 13 61 Q11 67 5 72 Q3 75 5 80 Q12 84 19 78 Q25 75 28 70 Q22 67 25 57 L29 45 Z",
-        "x": 27,
-        "y": 48,
-        "dx": -5.7,
-        "dy": -3.7,
-        "angle": 10,
-        "seconds": 2.9,
-        "delay": -0.42
-      },
-      {
-        "kind": "patch",
-        "d": "M85 43 Q91 47 90 54 Q88 59 85 61 L82 68 L73 68 Q71 66 73 61 L75 55 Q78 48 85 43 Z",
-        "x": 85,
-        "y": 48,
-        "dx": 2.6,
-        "dy": -4.2,
-        "angle": -10,
-        "seconds": 3.4,
-        "delay": -0.56
-      },
-      {
-        "kind": "glint",
-        "x": 44,
-        "y": 65,
-        "r": 3.4,
-        "soft": true,
-        "color": "#ffca7e",
-        "seconds": 2.25,
-        "delay": -0.65
-      }
-    ]
+    "label": "Ondean los pliegues del manto azul de María",
+    "fabric": {
+      "x": 18,
+      "y": 66,
+      "rx": 16,
+      "ry": 24,
+      "dx": 7.3,
+      "dy": 3.8,
+      "light": 0.28,
+      "seconds": 2.9
+    },
+    "effects": []
   },
   "2": {
-    "label": "La tela de Simeón y el manto azul de María se mecen al presentar al Niño",
-    "effects": [
-      {
-        "kind": "patch",
-        "cutout": true,
-        "d": "M31 49 Q26 54 23 61 Q23 67 19 71 Q17 74 13 80 Q12 84 17 87 Q19 89 26 87 Q32 84 35 78 Q28 74 29 66 L33 55 Z",
-        "x": 32,
-        "y": 53,
-        "dx": -4.8,
-        "dy": -2.5,
-        "angle": 9,
-        "seconds": 3.05,
-        "delay": -0.78
-      },
-      {
-        "kind": "patch",
-        "d": "M47 31 Q50 31 51 32 L56 32 L58 36 Q56 40 54 44 L54 50 L51 52 Q46 52 44 48 L44 42 Q45 36 47 31 Z",
-        "x": 47,
-        "y": 46,
-        "dx": 2.8,
-        "dy": -5.2,
-        "angle": -8,
-        "seconds": 3.25,
-        "delay": -0.45
-      },
-      {
-        "kind": "glint",
-        "x": 63,
-        "y": 29,
-        "r": 3.1,
-        "soft": true,
-        "color": "#fff2be",
-        "seconds": 2.75,
-        "delay": -0.78
-      }
-    ]
+    "label": "Se mecen los pliegues del manto de María junto a Simeón",
+    "fabric": {
+      "x": 20,
+      "y": 68,
+      "rx": 16,
+      "ry": 24,
+      "dx": 7,
+      "dy": 3.8,
+      "light": 0.26,
+      "seconds": 3.15
+    },
+    "effects": []
   },
   "3": {
     "label": "Las telas de los Reyes ondean",

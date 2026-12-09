@@ -25,24 +25,20 @@ const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d')
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=21';
+relief.src='./relieve.webp?v=22';
 const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const fabricMotion=createFabricMotion($('map-scene-fabric'),mapSceneImage);
 const miniMotion=$('mini-motion');
 const miniMotionKey='huellas-mini-motion';
 try{miniMotion.checked=localStorage.getItem(miniMotionKey)!=='off';}catch{}
 function syncMiniMotion(){
   map.classList.toggle('mini-motion-off',!miniMotion.checked);
-  syncNativeSceneMotion();
+  syncFabricMotion();
 }
-function syncNativeSceneMotion(){
-  if(!mapSceneMotion.classList.contains('mini-has-cutouts'))return;
-  if(miniMotion.checked&&!modelPanel.hidden&&!document.hidden&&!modelPanel.classList.contains('mini-offscreen')){
-    mapSceneMotion.unpauseAnimations?.();
-  }else{
-    mapSceneMotion.pauseAnimations?.();
-  }
+function syncFabricMotion(){
+  fabricMotion.setActive(miniMotion.checked&&!modelPanel.hidden&&!document.hidden&&!modelPanel.classList.contains('mini-offscreen'));
 }
 miniMotion.addEventListener('change',()=>{
   syncMiniMotion();
@@ -492,7 +488,7 @@ function layoutModel(){
   const visible=mode==='route'&&!travel&&camera.s>fitScale*1.24&&x>=13&&x<=w-13&&y>=20&&y<=h-51;
   modelPanel.hidden=arrival.hidden=!visible;
   map.classList.toggle('at-stop',visible);
-  if(!visible){modelPosition=null;syncNativeSceneMotion();return;}
+  if(!visible){modelPosition=null;syncFabricMotion();return;}
   const width=Math.min(196,Math.max(selected<2?150:114,w*.35)),height=Math.round(width*.72);
   const candidateOffsets=[
     [30,25],[-width-30,25],[30,-height-23],[-width-30,-height-23],
@@ -519,7 +515,7 @@ function layoutModel(){
   modelPanel.style.transform='translate('+left+'px,'+top+'px)';
   const geometryChanged=!modelPosition||best.width!==modelPosition.width||best.height!==modelPosition.height;
   modelPosition=best;
-  if(geometryChanged){sizeSceneMotion(mapSceneMotion,modelPosition,mapSceneImage);syncNativeSceneMotion();}
+  if(geometryChanged){sizeSceneMotion(mapSceneMotion,modelPosition,mapSceneImage);fabricMotion.size(modelPosition);syncFabricMotion();}
   refreshModel();
 }
 function refreshModel(){
@@ -528,7 +524,7 @@ function refreshModel(){
   if(!item||mapSceneImage.dataset.src===item.src)return;
   delete modelPanel.dataset.ready;
   mapSceneMotion.replaceChildren();
-  mapSceneMotion.classList.remove('mini-has-cutouts');
+  fabricMotion.prepare(null);
   delete mapSceneMotion.dataset.label;
   modelPanel.dataset.motion=item.motion;
   mapSceneImage.dataset.src=item.src;
@@ -540,18 +536,21 @@ mapSceneImage.addEventListener('load',()=>{
   // El número se deriva del archivo asociado al ID estable, no del orden mostrado.
   const number=Number(current.src.match(/(\d+)\.webp$/)[1]);
   if(modelPosition)sizeSceneMotion(mapSceneMotion,modelPosition,mapSceneImage);
-  renderSceneMotion(mapSceneMotion,sceneMotion[number],mapSceneImage.src);
-  syncNativeSceneMotion();
+  const recipe=sceneMotion[number];
+  renderSceneMotion(mapSceneMotion,recipe,mapSceneImage.src);
+  fabricMotion.prepare(recipe?.fabric);
+  fabricMotion.size(modelPosition);
+  syncFabricMotion();
   modelPanel.dataset.ready='true';
 });
 mapSceneImage.addEventListener('error',()=>delete modelPanel.dataset.ready);
 if('IntersectionObserver' in window){
   new IntersectionObserver(([entry])=>{
     modelPanel.classList.toggle('mini-offscreen',!entry.isIntersecting);
-    syncNativeSceneMotion();
+    syncFabricMotion();
   }).observe(map);
 }
-document.addEventListener('visibilitychange',syncNativeSceneMotion);
+document.addEventListener('visibilitychange',syncFabricMotion);
 function drawRegionLabels(){
   for(const item of regions){
     const button=regionButtons.get(item.id);

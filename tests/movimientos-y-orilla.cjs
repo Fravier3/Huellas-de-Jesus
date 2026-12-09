@@ -9,7 +9,7 @@ assert.equal(Object.keys(sceneMotion).length,events.length);
 const types=new Set(['patch','stream','ripple','drift','glint']);
 for(let i=1;i<=events.length;i++){
   const scene=sceneMotion[i];
-  assert.ok(scene&&scene.label.length>4&&scene.effects.length&&scene.effects.length<=3,'Faltan efectos en '+i);
+  assert.ok(scene&&scene.label.length>4&&(scene.effects.length||scene.fabric)&&scene.effects.length<=3,'Faltan efectos en '+i);
   for(const fx of scene.effects){
     assert.ok(types.has(fx.kind)&&fx.seconds>=.5&&fx.seconds<10,'Efecto inválido '+i);
     if(fx.kind==='patch'||fx.kind==='stream')assert.match(fx.d,/^M[\d\s]/i);
@@ -18,11 +18,16 @@ for(let i=1;i<=events.length;i++){
   }
 }
 for(const n of [1,2]){
-  const gesture=sceneMotion[n].effects.filter(fx=>fx.kind==='patch');
-  assert.ok(gesture.length>=2);
-  assert.ok(gesture.some(fx=>fx.cutout&&Math.hypot(fx.dx,fx.dy)>5&&fx.angle>=9),'tela visiblemente separada #'+n);
-  assert.ok(gesture.every(fx=>fx.seconds>=2.6&&fx.seconds<=3.7&&fx.delay<0),'movimiento perceptible al llegar #'+n);
+  assert.ok(sceneMotion[n].fabric.light>.2);
+  assert.equal(sceneMotion[n].effects.length,0,'sin piezas de ropa/manos superpuestas #'+n);
 }
+const fold=vm.runInNewContext(fs.readFileSync('dist/tela.js','utf8')+'\nfabricPixels');
+const pixels=new Uint8ClampedArray(20*20*4);
+for(let i=0;i<pixels.length;i+=4)pixels.set((i%80)<40?[45,68,105,255]:[178,110,62,255],i);
+const output=pixels.slice();
+fold(pixels,20,20,{x:25,y:50,rx:40,ry:45,dx:7,dy:4,light:.3})(output,1.35);
+assert.notDeepEqual(pixels,output);
+for(let i=0;i<pixels.length;i+=4)if(pixels[i]===178)assert.deepEqual(output.slice(i,i+4),pixels.slice(i,i+4),'no mueve píxeles de piel ni ropa cálida');
 const css=fs.readFileSync('dist/style.css','utf8');
 assert.match(css,/\.map\[data-mode="route"\]\.at-stop \.marker:not\(\.active\) \.marker-name\s*\{\s*opacity:\.24/);
 assert.ok(sceneMotion[3].effects.some(fx=>fx.kind==='patch'),'ropa de los Reyes Magos');

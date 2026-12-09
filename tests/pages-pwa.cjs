@@ -10,7 +10,7 @@ const sandbox=vm.createContext({URL,self:{registration:{scope:base},addEventList
 vm.runInContext(worker+"\nglobalThis.resources=assets; globalThis.cacheId=version;",sandbox);
 assert.equal(sandbox.resources.filter(x=>x.startsWith('./estampas/')).length,35);
 assert.equal(sandbox.resources.filter(x=>x.startsWith('./mini-escenas/')).length,35);
-for(const f of ['mini-escenas','actores','movimientos']) assert.ok(sandbox.resources.some(x=>x.startsWith('./'+f+'.js?v=')));
+for(const f of ['mini-escenas','actores','movimientos','tela']) assert.ok(sandbox.resources.some(x=>x.startsWith('./'+f+'.js?v=')));
 const version=sandbox.cacheId.match(/v(\d+)$/)[1];
 assert.equal(manifest.start_url,'./');
 assert.equal(manifest.scope,'./');

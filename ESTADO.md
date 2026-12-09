@@ -66,3 +66,9 @@
 - Se amplió un poco la miniatura de ambas paradas en móvil y se acortó Belén a 2.85 segundos a velocidad normal. Se mantiene la duración de las demás y el ritmo suave de la cámara.
 - La rotación interna usa animación nativa SVG con pausa fuera de vista y cuando se desactiva el ajuste «Animar escenas del camino».
 - Próximo paso: revisar en el iPhone físico si se desea confirmar la diferencia en la pantalla donde se observó el problema.
+
+
+## Pliegues sin manos duplicadas · v22 · 2026-12-09 · Bruno
+
+- Se eliminó el recorte superpuesto que dejaba dos manos visibles en el Nacimiento. Ahora se deforma suavemente el color y la textura de los pliegues azules dentro de una sola imagen en Belén y en la Presentación. Los rostros, las manos y el contorno original quedan fijos.
+- Sigue funcionando sin internet y se pausa con el ajuste propio o cuando la escena no está a la vista. Belén conserva la pausa de 2.85 s a 1×; no se cambió el ritmo ni la ilustración original.

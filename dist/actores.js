@@ -11,11 +11,9 @@ function miniSprite(source){
   return image;
 }
 function renderSceneMotion(layer,recipe,source){
-  layer.classList.remove('mini-has-cutouts');
   if(!recipe){layer.replaceChildren();delete layer.dataset.label;return;}
   const defs=miniSvg('defs');
   const actors=[];
-  const nativeTurns=[];
   for(const [i,fx] of recipe.effects.entries()){
     const {kind,d,x,y,dx=0,dy=0,r,rx,ry,angle=0,color='#fff5dc',width=1.5,seconds=3,delay=-i*.28}=fx;
     let actor;
@@ -26,17 +24,6 @@ function renderSceneMotion(layer,recipe,source){
       const cropped=miniSvg('g',{'clip-path':'url(#'+id+')'});
       cropped.append(miniSprite(source));
       actor=miniSvg('g');actor.append(cropped);
-      if(fx.cutout){
-        // Rotation around the fabric's seam. SVG coordinates keep the pivot stable on mobile.
-        const pivot=miniSvg('g');
-        const turn=miniSvg('animateTransform',{attributeName:'transform',type:'rotate',
-          values:'0 '+x+' '+y+';'+angle+' '+x+' '+y+';0 '+x+' '+y,
-          keyTimes:'0;0.48;1',calcMode:'spline',keySplines:'.44 0 .56 1;.44 0 .56 1',
-          dur:seconds+'s',begin:'indefinite',repeatCount:'indefinite'});
-        cropped.remove();pivot.append(cropped,turn);actor.append(pivot);
-        nativeTurns.push([turn,delay]);
-        actor.setAttribute('data-cutout','true');
-      }
       actor.style.setProperty('--ax',x+'%');actor.style.setProperty('--ay',y+'%');
       actor.style.setProperty('--angle',angle+'deg');
     }else if(kind==='stream'){
@@ -62,8 +49,6 @@ function renderSceneMotion(layer,recipe,source){
   }
   layer.dataset.label=recipe.label;
   layer.replaceChildren(defs,...actors);
-  layer.classList.toggle('mini-has-cutouts',nativeTurns.length>0);
-  for(const [turn,delay] of nativeTurns)turn.beginElementAt?.(delay);
 }
 function sizeSceneMotion(layer,panel,image){
   if(!image.naturalWidth||!image.naturalHeight)return;

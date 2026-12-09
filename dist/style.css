@@ -107,9 +107,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;pa
 .map-diorama[data-motion="storm"] .mini-visual{animation:mini-boat-storm 3.5s ease-in-out infinite}
 .mini-actor{animation-duration:var(--seconds,3s);animation-delay:var(--delay,0s);animation-iteration-count:infinite}
 .actor-patch{transform-box:view-box;transform-origin:var(--ax) var(--ay);animation-name:actor-patch;animation-timing-function:ease-in-out}
-/* In the two opening scenes, the large fabric panel is a real separated layer. */
-.actor-patch[data-cutout]{animation-name:actor-cutout-sway}
-@keyframes actor-cutout-sway{0%,100%{transform:none}48%{transform:translate(var(--sx),var(--sy))}}
+.mini-fabric{inset:0;margin:auto;pointer-events:none;filter:drop-shadow(0 3px 3px #172e2359)}
+#map-scene-image.fabric-replaced{visibility:hidden}
 .actor-stream{stroke-dasharray:11 17;animation-name:actor-stream;animation-timing-function:linear}
 .actor-ripple{transform-box:fill-box;transform-origin:center;animation-name:actor-ripple;animation-timing-function:ease-out}
 .actor-drift{transform-box:view-box;animation-name:actor-drift;animation-timing-function:ease-out}

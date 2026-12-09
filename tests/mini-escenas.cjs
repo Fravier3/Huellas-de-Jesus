@@ -27,4 +27,9 @@ const html=fs.readFileSync('dist/index.html','utf8');
 assert.ok(html.includes('id="model-panel" aria-hidden="true"'));
 assert.ok(html.includes('id="scene-image"'));
 assert.ok(!html.includes('map-scene-photo'));
+assert.ok(html.includes('id="mini-motion" type="checkbox" checked'));
+const css=fs.readFileSync('dist/style.css','utf8');
+assert.ok(css.includes('.map.mini-motion-off .map-diorama'));
+assert.ok(!css.includes('prefers-reduced-motion:reduce'));
+
 console.log('35 mini escenas distintas, transparentes, livianas y vinculadas a su estampa.');

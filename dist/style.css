@@ -131,10 +131,11 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;pa
 @keyframes mini-wind{0%{transform:translate(-20%);opacity:0}26%{opacity:.73}90%,100%{transform:translate(50%,-6px);opacity:0}}
 @keyframes mini-glint{0%,100%{opacity:0;transform:scale(.55)}48%{opacity:.55;transform:scale(1)}}
 @keyframes mini-ember{0%{opacity:0;transform:translate(0,0)}25%{opacity:.85}100%{opacity:0;transform:translate(8px,-27px)}}
-@media(prefers-reduced-motion:reduce){
-  .map-diorama img,.map-diorama .mini-fx{animation:none!important;transform:none}
-  .map-diorama .mini-fx{display:none}
-}
+/* Las mini escenas tienen un ajuste propio; no cambia el movimiento del resto de la app. */
+.map.mini-motion-off .map-diorama :is(img,.mini-fx){animation:none!important;transform:none}
+.map.mini-motion-off .map-diorama .mini-fx{display:none}
+.mini-motion-setting{display:flex;align-items:center;gap:.65rem;min-height:44px;width:fit-content;font-weight:650;cursor:pointer}
+.mini-motion-setting input{inline-size:1.25rem;block-size:1.25rem;accent-color:#244a3f;margin:0}
 .historical-context-link{margin-top:10px;display:inline-flex;align-items:center;gap:7px;background:#e8efe3;color:#244a3f;border:1px solid #c8d9c5;border-radius:8px;min-height:40px;padding:6px 10px;font-size:14px;font-weight:700}
 .historical-context-link .icon{width:16px;height:16px}
 .region-summary .region-precision{font-size:.84rem;margin:8px 0;color:#526359;line-height:1.38}

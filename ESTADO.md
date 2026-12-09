@@ -37,3 +37,9 @@
 - Las ilustraciones se vinculan por identificador bíblico estable. Los archivos se guardan con el número de parada aprobado; las pruebas comprueban los 35 mapeos.
 - El mapa busca espacio libre para no tapar el marcador, las huellas, las etiquetas ni los controles; la mini escena no capta pulsaciones. Se incluye en el caché sin Internet de la PWA.
 - Pruebas: `node tests/orden-biblico.cjs`, `node tests/mapa-contexto.cjs`, `node tests/mini-escenas.cjs`, `node tests/pages-pwa.cjs`. Siguiente paso después de publicar: revisar en iPhone físico para confirmar el rendimiento.
+
+## Movimiento de las mini escenas · v18 · 2026-12-09 · Bruno
+
+- Por petición de Francisco, las mini escenas se animan por defecto aun si el sistema tiene Reducir movimiento activado. Los otros movimientos de la app no cambian.
+- «Sobre el mapa → Animar mini escenas» permite apagarlas para ese dispositivo, con preferencia local que persiste al volver a abrir. Se conservan los 35 dibujos, los relatos y el orden.
+- La estampa 23 se tituló «Pedro reconoce a Jesús como el Hijo de Dios» y distingue explícitamente Mateo 16,13–20 de la presentación por Andrés en Juan 1,40–42. Solo se cambió el texto de esa estampa, no su posición ni sus ilustraciones.

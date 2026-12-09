@@ -21,4 +21,8 @@ for(const [a,b] of [
  [15,17],[16,17],[20,21],[21,22],[21,23] // Cruces verificables, sin ordenar Lázaro frente a Zaqueo
 ])assert.ok(index(a)<index(b),a+' debe estar antes que '+b);
 assert.match(episodeCompany[12],/No identifica/);
+assert.equal(events[22].art,14);
+assert.equal(events[22].title,'Pedro reconoce a Jesús como el Hijo de Dios');
+assert.match(events[22].description,/que ya lo seguía.*el Hijo del Dios vivo.*Andrés/);
+assert.deepEqual(Array.from(events[22].links,link=>link[0]),['Mateo 16,13–20','Juan 1,40–42']);
 console.log('35 estampas sin duplicados; elección en estampa 16 y 20 dependencias comprobadas.');

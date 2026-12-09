@@ -25,10 +25,21 @@ const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d')
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=17';
+relief.src='./relieve.webp?v=18';
 const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const miniMotion=$('mini-motion');
+const miniMotionKey='huellas-mini-motion';
+try{miniMotion.checked=localStorage.getItem(miniMotionKey)!=='off';}catch{}
+function syncMiniMotion(){
+  map.classList.toggle('mini-motion-off',!miniMotion.checked);
+}
+miniMotion.addEventListener('change',()=>{
+  syncMiniMotion();
+  try{localStorage.setItem(miniMotionKey,miniMotion.checked?'on':'off');}catch{}
+});
+syncMiniMotion();
 const scene=$('scene-image');
 const last=events.length-1;
 const speedOptions=[1,1.5,2,.75];

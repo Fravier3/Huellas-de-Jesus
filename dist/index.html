@@ -12,20 +12,20 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=26">
-<script src="data.js?v=26" defer></script>
-<script src="geography.js?v=26" defer></script>
-<script src="regions.js?v=26" defer></script>
-<script src="places.js?v=26" defer></script>
-<script src="discoveries.js?v=26" defer></script>
-<script src="atlas.js?v=26" defer></script>
-<script src="scenes.js?v=26" defer></script>
-<script src="mini-escenas.js?v=26" defer></script>
-<script src="movimientos.js?v=26" defer></script>
-<script src="actores.js?v=26" defer></script>
-<script src="tela.js?v=26" defer></script>
-<script src="camara.js?v=26" defer></script>
-<script src="app.js?v=26" defer></script>
+<link rel="stylesheet" href="style.css?v=27">
+<script src="data.js?v=27" defer></script>
+<script src="geography.js?v=27" defer></script>
+<script src="regions.js?v=27" defer></script>
+<script src="places.js?v=27" defer></script>
+<script src="discoveries.js?v=27" defer></script>
+<script src="atlas.js?v=27" defer></script>
+<script src="scenes.js?v=27" defer></script>
+<script src="mini-escenas.js?v=27" defer></script>
+<script src="movimientos.js?v=27" defer></script>
+<script src="actores.js?v=27" defer></script>
+<script src="tela.js?v=27" defer></script>
+<script src="camara.js?v=27" defer></script>
+<script src="app.js?v=27" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -37,9 +37,10 @@
   <button class="about" id="about" type="button"><span data-icon="info"></span><span>Sobre el mapa</span></button>
 </header>
 <main>
-  <div class="view-head">
-    <h1 id="view-title">Trayectoria de Jesús</h1>
+  <div class="view-head" id="view-head" data-mode="route">
+    <h1 id="view-title" tabindex="-1">Trayectoria de Jesús</h1>
     <span id="view-caption">De Belén al monte de los Olivos</span>
+    <button id="read-stop" class="read-stop" type="button"><span data-icon="book" aria-hidden="true"></span>Ver relato</button>
   </div>
   <section class="workspace" aria-label="Mapa y recorrido">
     <div class="map" id="map" data-mode="route">
@@ -56,11 +57,6 @@
       <div id="markers" class="markers" aria-label="Paradas del mapa"></div>
       <div id="live-walker" class="live-walker" aria-hidden="true" data-icon="steps" hidden></div>
       <div id="arrival" class="arrival" aria-hidden="true" hidden><span id="arrival-place"></span><strong id="arrival-title"></strong></div>
-      <div class="map-key" id="map-key"><span data-icon="steps"></span><span id="map-key-text">Ruta ilustrativa</span><span class="route-border-key">Límites aprox.</span></div>
-      <div class="scene-controls" id="scene-controls">
-        <button id="focus-scene" type="button"><span data-icon="cube"></span>Enfocar parada</button>
-        <button id="read-stop" type="button"><span data-icon="book"></span>Ver relato</button>
-      </div>
       <div class="compass" aria-hidden="true"><b>N</b><span data-icon="compass"></span></div>
       <div class="map-tools" aria-label="Controles del mapa">
         <button id="zoom-in" type="button" aria-label="Acercar" title="Acercar" data-icon="plus"></button>
@@ -81,13 +77,16 @@
       <div class="story-body" id="story-body">
       <article class="event" aria-live="polite">
         <div class="event-meta"><span id="event-index"></span><span id="event-location"></span></div>
-        <h2 id="event-title"></h2>
+        <h2 id="event-title" tabindex="-1"></h2>
         <button class="scene" id="scene" type="button" aria-label="Ampliar ilustración">
           <img id="scene-image" width="620" height="408" alt="">
           <span class="scene-zoom" data-icon="fit"></span>
         </button>
         <p id="event-description"></p>
-        <button class="historical-context-link" id="open-historical-context" type="button" hidden>Ver entorno histórico <span data-icon="compass"></span></button>
+        <div class="event-actions">
+          <button class="historical-context-link" id="open-historical-context" type="button" hidden>Ver entorno histórico <span data-icon="compass"></span></button>
+          <button class="story-refocus" id="focus-scene" type="button"><span data-icon="fit" aria-hidden="true"></span>Enfocar parada</button>
+        </div>
         <div class="event-company" id="event-company" hidden>
           <h3>Quiénes aparecen en el relato</h3>
           <p id="event-company-text"></p>
@@ -139,6 +138,10 @@
  <h2>Sobre el mapa</h2>
  <label class="mini-motion-setting"><input id="mini-motion" type="checkbox" checked> Animar escenas del camino</label>
  <label class="mini-motion-setting"><input id="water-motion" type="checkbox" checked> Animar el agua del mapa</label>
+ <ul class="map-legend" aria-label="Leyenda del mapa">
+   <li><span data-icon="steps" aria-hidden="true"></span> Ruta ilustrativa</li>
+   <li><span class="legend-boundary" aria-hidden="true"></span> Límites aproximados</li>
+ </ul>
  <p>Las 35 paradas siguen una secuencia que combina Mateo, Marcos, Lucas, Juan y Hechos. Las notas indican cuándo el texto fija el orden y cuándo distintos Evangelios no permiten fijarlo con precisión. Los primeros discípulos y la elección de los Doce son momentos distintos. Cada parada enlaza con la Sagrada Biblia, versión oficial de la Conferencia Episcopal Española.</p>
  <p>Las huellas conectan lugares de referencia. Los trazados, las ubicaciones marcadas como aproximadas y la secuencia entre relatos son ilustrativos. En la infancia, las huellas representan los desplazamientos de la familia.</p>
  <p>Las ilustraciones de las paradas son interpretaciones artísticas, no retratos ni reconstrucciones históricas exactas. Al llegar a una parada aparece una escena del camino en el mapa. La estampa grande del relato se puede ampliar al tocarla. En el mapa puedes arrastrar, ampliar y tocar un lugar. Si al tocar una huella aparecen varias paradas juntas, elige la que quieras leer.</p>

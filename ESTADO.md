@@ -98,3 +98,9 @@
 - «Sobre el mapa → Animar el agua del mapa» puede apagar el movimiento solo del agua, independientemente de las Escenas del camino. Ambos controles guardan sus preferencias en el dispositivo.
 - Las olas se recortan a las costas y lagos y se dejan de renderizar cuando el mapa sale de pantalla o la pestaña no está visible. También funcionan sin conexión y cuando el recorrido está en pausa.
 - Comprobados los cambios de píxeles en Galilea y el Mediterráneo, el recorte a la superficie del lago, el interruptor y su persistencia en Chromium móvil emulado. Siguiente paso: comprobar la percepción del movimiento en iPhone físico.
+
+## Mapa despejado · v27 · 2026-12-09 · Bruno
+
+- Se quitó del mapa el bloque superior de leyenda y acciones. «Ver relato» queda al lado del título, fuera del mapa, y lleva el foco al relato de la parada activa. «Enfocar parada» sigue disponible desde ese relato y vuelve a centrar el mapa.
+- La leyenda de la ruta ilustrativa y los límites aproximados se consulta en «Sobre el mapa». El mapa conserva el título de la parada activa, mini escenas, animación del agua, pasos y controles de recorrido.
+- Probados Nazaret, el salto al relato y la vuelta a la parada en cuatro tamaños de pantalla con Chromium y sin conexión en móvil emulado. Siguiente paso: confirmar el espacio ganado en el iPhone físico.

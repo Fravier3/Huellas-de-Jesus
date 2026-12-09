@@ -17,6 +17,9 @@ assert.equal(manifest.scope,'./');
 assert.equal(manifest.display,'standalone');
 assert.match(html,/rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/);
 assert.match(html,/href="#route-panel"/);
+assert.match(html,/id="view-head"[\s\S]+?id="read-stop"[\s\S]+?id="map" data-mode/);
+assert.doesNotMatch(html,/id="(?:map-key|scene-controls)"/);
+assert.match(html,/id="about-dialog"[\s\S]+?aria-label="Leyenda del mapa"/);
 for(const url of [...Array.from(html.matchAll(/(?:src|href)="([^"]+)"/g),match=>match[1]),...sandbox.resources, ...manifest.icons.map(icon=>icon.src)]){
   if(url.startsWith('https:')||url.startsWith('#')) continue;
   const resolved=new URL(url,base);

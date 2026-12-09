@@ -26,7 +26,7 @@ const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d')
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=26';
+relief.src='./relieve.webp?v=27';
 const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -523,7 +523,7 @@ function mapBox(el,padding=0){
 function layoutArrival(controls,anchor){
   const width=arrival.offsetWidth,height=arrival.offsetHeight;
   const x=(map.clientWidth-width)/2;
-  const preferred=controls[2].y+controls[2].height+7;
+  const preferred=Math.max(35,Math.min(105,h*.14));
   const bottom=Math.min(h-height-8,controls[0].y-height-6);
   let best=null;
   // Center the title, then choose a strip with room for both the title and the route.
@@ -555,7 +555,7 @@ function layoutModel(){
     [-width/2,-height-34],[-width/2,34],[42,-height/2],[-width-42,-height/2]
   ];
   const bound=(value,max)=>Math.max(8,Math.min(max-8,value));
-  const controls=[$('player'),$('map-key'),$('scene-controls'),map.querySelector('.map-tools'),map.querySelector('.compass'),$('scale')].map(el=>mapBox(el,4));
+  const controls=[$('player'),map.querySelector('.map-tools'),map.querySelector('.compass'),$('scale')].map(el=>mapBox(el,4));
   const anchor={x:x-23,y:y-23,width:46,height:46};
   const caption=layoutArrival(controls,anchor);
   if(caption)controls.push({x:caption.x-4,y:caption.y-4,width:caption.width+8,height:caption.height+8});
@@ -954,12 +954,16 @@ function zoom(factor,x=w/2,y=h*.46){
 $('zoom-in').onclick=()=>zoom(1.4);
 $('zoom-out').onclick=()=>zoom(1/1.4);
 $('fit').onclick=()=>{manualCamera();fit();};
+function scrollToHeading(heading){
+  const target=$(heading);
+  target.focus({preventScroll:true});
+  target.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
+}
 $('focus-scene').onclick=()=>{
-  halt();travel=null;focusStop();
+  halt();travel=null;focusStop();scrollToHeading('view-title');
 };
 $('read-stop').onclick=()=>{
-  halt();
-  $('event-title').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
+  halt();scrollToHeading('event-title');
 };
 map.addEventListener('wheel',event=>{
   if(event.target.closest('.player'))return;
@@ -1139,7 +1143,6 @@ function chooseRegion(item,center=false,place=null){
   $('region-description').textContent=place
     ?(place.detail||(place.arts.length?'Episodios asociados con este lugar.':'Lugar de referencia dentro de la región.'))
     :item?.summary||'Toca una región para ver sus pueblos, ciudades y episodios.';
-  $('map-key-text').textContent=item?.precision?'Zonas orientativas':item?'Áreas de referencia':'Límites históricos aproximados';
   const precision=$('region-precision');
   precision.hidden=!item?.precision;precision.textContent=item?.precision||'';
   const reference=$('region-reference');
@@ -1187,10 +1190,9 @@ function changeMode(next){
   $('mode-regions').setAttribute('aria-pressed',String(browsing));
   $('view-title').textContent=browsing?'Regiones del siglo I':'Trayectoria de Jesús';
   $('view-caption').textContent=browsing?'Toca una región o descubre una curiosidad':'De Belén al monte de los Olivos';
-  $('map-key-text').textContent=browsing?(region?'Áreas de referencia':'Límites históricos aproximados'):'Ruta ilustrativa';
-  $('map-key').firstElementChild.innerHTML=icon(browsing?'compass':'steps');
   $('player').hidden=browsing;
-  $('scene-controls').hidden=browsing;
+  $('view-head').dataset.mode=next;
+  $('read-stop').hidden=browsing;
   $('route-panel').hidden=browsing;
   $('region-panel').hidden=!browsing;
   if(savedCameras[next]){Object.assign(camera,savedCameras[next]);paint();}

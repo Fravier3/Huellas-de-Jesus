@@ -26,14 +26,17 @@ const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d')
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=25';
+relief.src='./relieve.webp?v=26';
 const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const fabricMotion=createFabricMotion($('map-scene-fabric'),mapSceneImage);
-const miniMotion=$('mini-motion');
-const miniMotionKey='huellas-mini-motion';
-try{miniMotion.checked=localStorage.getItem(miniMotionKey)!=='off';}catch{}
+const miniMotion=$('mini-motion'),waterMotion=$('water-motion');
+const miniMotionKey='huellas-mini-motion',waterMotionKey='huellas-water-motion';
+try{
+  miniMotion.checked=localStorage.getItem(miniMotionKey)!=='off';
+  waterMotion.checked=localStorage.getItem(waterMotionKey)!=='off';
+}catch{}
 function syncMiniMotion(){
   map.classList.toggle('mini-motion-off',!miniMotion.checked);
   syncFabricMotion();
@@ -52,7 +55,7 @@ const speedOptions=[1,1.5,2,.75];
 const camera={x:34.78,y:32.14,s:1};
 let w=0,h=0,pixelRatio=1,fitScale=1,selected=0,furthest=0,playing=false,speedIndex=0,travel=null,wait=0,raf=0,cameraFrame=0;
 let markerCache=new Map();
-let waterFrame=0,lastWaterTime=0;
+let waterFrame=0,lastWaterTime=-Infinity,waterInView=true;
 let mode='route',region=null,locality=null,discovery=null,filter='all';
 let stopAtArrival=false,arrivalPaused=false;
 let modelPosition=null,routeSamples=[],markerBounds=[],atlasLabelBounds=[];
@@ -255,42 +258,62 @@ function drawWaterStreaks(c,area,time,lake=false){
   // noise. Gentle oscillation changes the glints, not the whole water mass.
   const ox=-(camera.x*camera.s*aspect)%stepX,oy=(camera.y*camera.s)%stepY;
   const nx=Math.floor(-camera.x*camera.s*aspect/stepX),ny=Math.floor(camera.y*camera.s/stepY);
-  const passes=[new Path2D(),new Path2D(),new Path2D()];
+  const passes=Array.from({length:5},()=>new Path2D());
   for(let row=Math.floor((top-oy)/stepY)-1;row<Math.ceil((bottom-oy)/stepY)+1;row++){
     for(let i=Math.floor((left-ox)/stepX)-1;i<Math.ceil((right-ox)/stepX)+1;i++){
       const a=waterSeed(i+nx,row+ny),b=waterSeed(i+31+nx,row-17+ny);
       const cellX=i*stepX+ox,cellY=row*stepY+oy;
       if(b<.19)continue;
-      const field=Math.sin((cellY+ny*stepY)*.026+(cellX+nx*stepX)*.014+time*.75+2*a);
-      const shimmer=.52+.48*Math.sin(b*6.283+time*(.65+.45*a));
-      const x=cellX+(a-.5)*stepX*.96+(shimmer-.5)*(lake?2.6:5.5);
-      const y=cellY+(b-.5)*stepY*.90+field*(lake?2.3:5.4);
-      const len=(lake?4:7)+shimmer*(lake?8:16)+a*(lake?3:11);
-      const rise=(b-.5)*(lake?2.0:3.9)+field*(lake?1.3:2.3);
-      const path=passes[b>.77&&shimmer>.47?2:shimmer>.46?1:0];
-      path.moveTo(x,y);path.bezierCurveTo(x+len*.27,y-rise*.49,x+len*.70,y+rise*.42,x+len,y+rise);
+      const phase=(cellY+ny*stepY)*.045+(cellX+nx*stepX)*.021-time*(lake?1.12:1.28)+2*a;
+      const crest=Math.sin(phase),shine=.5+.5*Math.sin(phase+.85+b*2);
+      const x=cellX+(a-.5)*stepX*.9+Math.cos(phase)*(lake?4.8:8.3);
+      const y=cellY+(b-.5)*stepY*.85+crest*(lake?2.2:4);
+      const len=(lake?6:9)+shine*(lake?7:13)+a*(lake?3:10);
+      const rise=(b-.5)*(lake?2:3.9)+crest*(lake?1.6:2.6);
+      const group=Math.round(b*4);
+      const path=passes[group];
+      path.moveTo(x,y);path.bezierCurveTo(x+len*.26,y-rise*.4,x+len*.69,y+rise*.55,x+len,y+rise);
     }
   }
   c.lineCap='round';
-  for(const [i,style,lineWidth] of [[0,'#163f5626',1.1],[1,'#b7e0d337',.65],[2,'#d6eae057',.84]]){
-    c.strokeStyle=style;c.lineWidth=lineWidth;c.stroke(passes[i]);
+  c.strokeStyle='#173e5352';c.lineWidth=1;
+  c.stroke(passes[1]);
+  c.strokeStyle='#e5f4ed';c.lineWidth=lake?1.12:1.05;
+  for(let group=2;group<passes.length;group++){
+    c.globalAlpha=.29+.20*(.5+.5*Math.sin(time*.88+group*2.09));
+    c.stroke(passes[group]);
   }
+  c.globalAlpha=1;
 }
-function drawWaterMotion(now,force=false){
+function stopWaterAnimation(){
+  cancelAnimationFrame(waterFrame);
   waterFrame=0;
-  if(!w||!h)return;
-  if(force||now-lastWaterTime>59){
+}
+function waterTick(now){
+  waterFrame=0;
+  drawWaterMotion(now);
+}
+function drawWaterMotion(now=performance.now(),force=false){
+  if(!w||!h||!waterInView||document.hidden){stopWaterAnimation();return;}
+  const animate=waterMotion.checked;
+  if(force||(animate&&now-lastWaterTime>=52)){
     const c=waterContext, {sea,lakes}=waterMasks();
     c.setTransform(pixelRatio,0,0,pixelRatio,0,0);c.clearRect(0,0,w,h);
-    const time=reduced.matches?0:now*.00042;
+    // The map setting governs the effect. System reduced motion picks the gentler speed.
+    const time=animate?now*(reduced.matches?.00072:.001):0;
     c.save();c.clip(sea,'evenodd');drawWaterStreaks(c,{left:0,top:0,right:w,bottom:h},time);c.restore();
     for(const area of lakes){
-      c.save();c.clip(area.path,'evenodd');drawWaterStreaks(c,area,time*.65,true);c.restore();
+      c.save();c.clip(area.path,'evenodd');drawWaterStreaks(c,area,time,true);c.restore();
     }
     lastWaterTime=now;
   }
-  if(!reduced.matches&&!(w<700&&travel))waterFrame=requestAnimationFrame(drawWaterMotion);
+  if(!animate)stopWaterAnimation();
+  else if(!waterFrame)waterFrame=requestAnimationFrame(waterTick);
 }
+waterMotion.addEventListener('change',()=>{
+  try{localStorage.setItem(waterMotionKey,waterMotion.checked?'on':'off');}catch{}
+  drawWaterMotion(performance.now(),true);
+});
 const legMetrics=new WeakMap();
 function metricsForLeg(line){
   let metrics=legMetrics.get(line);
@@ -584,10 +607,15 @@ mapSceneImage.addEventListener('error',()=>delete modelPanel.dataset.ready);
 if('IntersectionObserver' in window){
   new IntersectionObserver(([entry])=>{
     modelPanel.classList.toggle('mini-offscreen',!entry.isIntersecting);
+    waterInView=entry.isIntersecting;
+    drawWaterMotion(performance.now(),true);
     syncFabricMotion();
   }).observe(map);
 }
-document.addEventListener('visibilitychange',syncFabricMotion);
+document.addEventListener('visibilitychange',()=>{
+  syncFabricMotion();
+  drawWaterMotion(performance.now(),true);
+});
 function drawRegionLabels(){
   for(const item of regions){
     const button=regionButtons.get(item.id);
@@ -671,7 +699,7 @@ function paint(){
   else {drawRegionLabels();drawPlaceLabels();drawDiscoveryMarkers();}
   layoutModel();
   paintTravel();
-  cancelAnimationFrame(waterFrame);drawWaterMotion(performance.now(),true);
+  drawWaterMotion(performance.now(),true);
   const km=camera.s<400?25:camera.s<900?10:5;
   $('scale').style.width=Math.max(21,km*camera.s/111)+'px';$('scale').textContent=km+' km';
 }
@@ -845,7 +873,6 @@ function walk(){
     const duration=Math.max(3000,Math.min(5300,3000+distance*1250+zoomSpan*260));
     travel={index:selected,amount:0,elapsed:0,duration,from,wide,to};
     layoutModel();
-    cancelAnimationFrame(waterFrame);
     paintTravel();
   }
   let previous=null,lastMapPaint=-Infinity;

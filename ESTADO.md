@@ -91,3 +91,10 @@
 - Al enfocar una parada, tanto los círculos verdes con huellas como las etiquetas blancas de las demás paradas quedan al 24 %. El marcador activo, las huellas del trayecto y el texto geográfico conservan su contraste. Los marcadores siguen siendo operables y recuperan contraste con ratón o foco de teclado.
 - El título del episodio activo es más grande y se centra sobre el mapa con un fondo crema translúcido. Busca un espacio libre sin tapar el marcador activo ni los controles. El mapa completo, Explorar regiones, las estampas, el recorrido y su cámara no cambian.
 - Probadas las 35 paradas en tamaño de iPhone, móvil compacto, paisaje y escritorio en Chromium, además de la reproducción y recarga offline. Siguiente paso: revisión visual en iPhone físico.
+
+## Movimiento del agua en ambos mapas · v26 · 2026-12-09 · Bruno
+
+- Confirmado en emulación móvil: «Reducir movimiento» congelaba los reflejos del agua. Ahora el Mediterráneo y los lagos tienen reflejos más visibles y suaves tanto en Trayectoria como en Explorar regiones, incluso con esa preferencia activada. En tal caso avanzan más despacio.
+- «Sobre el mapa → Animar el agua del mapa» puede apagar el movimiento solo del agua, independientemente de las Escenas del camino. Ambos controles guardan sus preferencias en el dispositivo.
+- Las olas se recortan a las costas y lagos y se dejan de renderizar cuando el mapa sale de pantalla o la pestaña no está visible. También funcionan sin conexión y cuando el recorrido está en pausa.
+- Comprobados los cambios de píxeles en Galilea y el Mediterráneo, el recorte a la superficie del lago, el interruptor y su persistencia en Chromium móvil emulado. Siguiente paso: comprobar la percepción del movimiento en iPhone físico.

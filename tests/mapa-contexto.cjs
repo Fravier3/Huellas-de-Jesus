@@ -23,5 +23,6 @@ for(const id of ['open-historical-context','map-scene-image','region-precision']
 assert.ok(css.includes('prefers-reduced-motion:no-preference'));
 assert.ok(app.includes("matchMedia('(prefers-reduced-motion: reduce)')"));
 assert.ok(app.includes('drawWaterMotion'));
+assert.match(html,/id="water-motion" type="checkbox" checked/);
 assert.ok(!html.includes('rotate-model'));
 console.log('Sitios históricos, zonas de referencia, Nilo, escenas y reducción de movimiento verificados.');

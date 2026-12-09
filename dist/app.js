@@ -18,6 +18,7 @@ const icons={
  close:'<path d="m6 6 12 12M6 18 18 6"/>',book:'<path d="M12 19V6m0 0c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z"/>'
 };
 function icon(name){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';}
+const footprintMarker=icon('steps');
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon);});
 const map=$('map'),canvas=$('atlas'),ctx=canvas.getContext('2d');
 const mapSceneImage=$('map-scene-image'),mapSceneMotion=$('map-scene-motion');
@@ -25,7 +26,7 @@ const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d')
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=23';
+relief.src='./relieve.webp?v=24';
 const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -290,9 +291,20 @@ function drawWaterMotion(now,force=false){
   }
   if(!reduced.matches&&!(w<700&&travel))waterFrame=requestAnimationFrame(drawWaterMotion);
 }
+const legMetrics=new WeakMap();
+function metricsForLeg(line){
+  let metrics=legMetrics.get(line);
+  if(!metrics){
+    const lengths=line.slice(1).map(([x,y],i)=>Math.hypot(x-line[i][0],y-line[i][1]));
+    const screenDistance=line.slice(1).reduce((sum,[x,y],i)=>sum+Math.hypot((x-line[i][0])*aspect,y-line[i][1]),0);
+    metrics={lengths,total:lengths.reduce((a,b)=>a+b,0),screenDistance};
+    legMetrics.set(line,metrics);
+  }
+  return metrics;
+}
 function routePosition(line,ratio){
-  const lengths=line.slice(1).map(([x,y],i)=>Math.hypot(x-line[i][0],y-line[i][1]));
-  let remaining=lengths.reduce((a,b)=>a+b,0)*ratio;
+  const {lengths,total}=metricsForLeg(line);
+  let remaining=total*ratio;
   for(let i=0;i<lengths.length;i++){
     if(remaining<=lengths[i] || i===lengths.length-1){
       const [x,y]=line[i],[endX,endY]=line[i+1];
@@ -422,7 +434,7 @@ function drawRoute(){
     legs.forEach((line,index)=>{
       const done=index<furthest;
       if(done!==Boolean(pass))return;
-      const length=line.slice(1).reduce((sum,[x,y],i)=>sum+Math.hypot((x-line[i][0])*aspect,y-line[i][1])*camera.s,0);
+      const length=metricsForLeg(line).screenDistance*camera.s;
       if(length<17)return;
       const count=Math.min(350,Math.floor(length/spacing));
       for(let n=1;n<=count;n++){
@@ -459,8 +471,7 @@ function paintTravel(){
   liveContext.strokeStyle='#ae5c27';
   liveContext.lineWidth=narrow?2.4:1.8;
   liveContext.stroke();
-  const length=line.slice(1).reduce((sum,[lon,lat],index)=>
-    sum+Math.hypot((lon-line[index][0])*aspect,lat-line[index][1])*camera.s,0);
+  const length=metricsForLeg(line).screenDistance*camera.s;
   const count=Math.min(128,Math.floor(length/(narrow?18:20)));
   for(let step=1;step<=count;step++){
     const ratio=step/(count+1);
@@ -619,8 +630,8 @@ function drawMarkers(){
     btn.className='marker'+(isSelected?' active':'')+(flip?' flip':'')+(obstructed?' compact':'');
     btn.style.left=x+'px';btn.style.top=y+'px';
     if(btn.getAttribute('aria-label')!==label){btn.setAttribute('aria-label',label);btn.title=label;}
-    const dot=btn.firstChild, dotContent=ids.length>1&&!isSelected?String(ids.length):icon('steps');
-    if(dot.innerHTML!==dotContent)dot.innerHTML=dotContent;
+    const dot=btn.firstChild;
+    if(!dot.firstElementChild)dot.innerHTML=footprintMarker;
     if(btn.lastChild.textContent!==name)btn.lastChild.textContent=name;
     keep.set(key,btn);
   }
@@ -747,10 +758,13 @@ function animateCamera(target,duration=590){
   }
   cameraFrame=requestAnimationFrame(shift);
 }
-function focusStop(immediate=false){
-  const item=events[selected];
+function stopCamera(index){
+  const item=events[index];
   const localScale=Math.min(w/.52,h/.40,1550);
-  const target={x:item.lon,y:item.lat,s:Math.max(fitScale*1.7,localScale)};
+  return {x:item.lon,y:item.lat,s:Math.max(fitScale*1.7,localScale)};
+}
+function focusStop(immediate=false){
+  const target=stopCamera(selected);
   if(immediate){
     cancelAnimationFrame(cameraFrame);
     Object.assign(camera,target);
@@ -765,7 +779,7 @@ function stopHoldTime(){
   if(selected===1)return Math.max(4200,6200/speed);
   return Math.max(2400,4400/speed);
 }
-function frameLeg(line,delay){
+function legCamera(line,from,to){
   let west=Infinity,east=-Infinity,north=-Infinity,south=Infinity;
   for(const [lon,lat] of line){
     west=Math.min(west,lon);east=Math.max(east,lon);
@@ -773,16 +787,17 @@ function frameLeg(line,delay){
   }
   const left=28,right=w-(w<700?44:52);
   const top=w<700?77:84,bottom=h-$('player').offsetHeight-23;
+  const breathingRoom=reduced.matches?.87:.76;
   const scale=Math.min(
     Math.max(45,right-left)/(Math.max(.1,east-west)*aspect),
     Math.max(65,bottom-top)/Math.max(.1,north-south),
-    Math.min(w/.52,h/.40,1550)
+    Math.min(from.s,to.s)*breathingRoom
   );
-  animateCamera({
+  return {
     x:(west+east)/2-(left+right-w)/(2*aspect*scale),
     y:(north+south)/2+((top+bottom)/2-h*.46)/scale,
     s:scale
-  },delay);
+  };
 }
 function updatePlay(){
   const mode=playing?'pause':selected===last?'restart':'play';
@@ -795,37 +810,45 @@ function halt(){
 function walk(){
   if(!playing)return;
   if(selected===last){halt();return;}
-  const line=legs[selected];
-  const distance=line.slice(1).reduce((sum,[x,y],i)=>sum+Math.hypot((x-line[i][0])*aspect,y-line[i][1]),0);
-  const intro=selected<2;
-  const panTime=intro?650:390;
-  const duration=Math.max(intro?1750:650,Math.min(3500,820+distance*1850));
-  if(!travel)travel={index:selected,amount:0};
-  layoutModel();
-  const discrete=reduced.matches;
-  const interval=145;
-  if(w<700)cancelAnimationFrame(waterFrame);
-  frameLeg(line,panTime);
-  let previous=0;
+  if(!travel){
+    cancelAnimationFrame(cameraFrame);
+    const line=legs[selected],distance=metricsForLeg(line).screenDistance;
+    const from={...camera},to=stopCamera(selected+1);
+    const wide=distance<.004?{...from}:legCamera(line,from,to);
+    const zoomSpan=Math.max(0,Math.log(Math.max(from.s,to.s)/wide.s));
+    const duration=Math.max(3000,Math.min(5300,3000+distance*1250+zoomSpan*260));
+    travel={index:selected,amount:0,elapsed:0,duration,from,wide,to};
+    layoutModel();
+    cancelAnimationFrame(waterFrame);
+    paintTravel();
+  }
+  let previous=null,lastMapPaint=-Infinity;
   function advance(now){
     if(!playing||!travel)return;
-    const elapsed=Math.max(0,Math.min(discrete?interval:110,now-previous));
+    if(previous!==null)travel.elapsed+=Math.min(95,Math.max(0,now-previous))*speedOptions[speedIndex];
     previous=now;
-    travel.amount=Math.min(1,travel.amount+elapsed*speedOptions[speedIndex]/duration);
-    paintTravel();
-    if(travel.amount>=1){arrive();return;}
-    if(discrete)wait=setTimeout(()=>advance(performance.now()),interval);
-    else raf=requestAnimationFrame(advance);
+    const phase=Math.min(1,travel.elapsed/travel.duration);
+    travel.amount=avanceEnMarcha(phase);
+    if(phase>=1){
+      Object.assign(camera,travel.to);
+      arrive();
+      return;
+    }
+    const view=camaraEnMarcha(travel.from,travel.wide,travel.to,phase);
+    const changed=view.x!==camera.x||view.y!==camera.y||view.s!==camera.s;
+    if(changed&&now-lastMapPaint>=(w<700?31:22)){
+      Object.assign(camera,view);
+      paint();
+      lastMapPaint=now;
+    }else paintTravel();
+    raf=requestAnimationFrame(advance);
   }
-  wait=setTimeout(()=>{
-    previous=performance.now();
-    paintTravel();
-    if(discrete)wait=setTimeout(()=>advance(performance.now()),interval);
-    else raf=requestAnimationFrame(advance);
-  },discrete?0:panTime);
+  raf=requestAnimationFrame(advance);
 }
 function arrive(){
-  travel=null;select(selected+1,true);
+  travel=null;
+  // Already centered on the next stop; no second zoom or recentering snap.
+  select(selected+1);
   if(selected===last||stopAtArrival){
     arrivalPaused=selected!==last;
     halt();return;
@@ -839,7 +862,7 @@ $('play').addEventListener('click',()=>{
   if(playing){halt();return;}
   if(selected===last){travel=null;select(0);fit();}
   arrivalPaused=false;playing=true;updatePlay();
-  if(!travel && selected===0){focusStop(true);wait=setTimeout(walk,stopHoldTime());}
+  if(!travel&&selected===0&&map.classList.contains('at-stop'))wait=setTimeout(walk,stopHoldTime());
   else walk();
 });
 $('speed').addEventListener('click',()=>{
@@ -863,7 +886,11 @@ function openScene(){
 }
 $('scene').onclick=openScene;
 for(const id of ['about','footer-about'])$(id).onclick=()=>{halt();$('about-dialog').showModal();};
+function manualCamera(){
+  if(playing||travel){halt();travel=null;}
+}
 function zoom(factor,x=w/2,y=h*.46){
+  manualCamera();
   cancelAnimationFrame(cameraFrame);
   const old=camera.s;
   camera.s=Math.min(5500,Math.max(fitScale*.74,old*factor));
@@ -873,7 +900,7 @@ function zoom(factor,x=w/2,y=h*.46){
 }
 $('zoom-in').onclick=()=>zoom(1.4);
 $('zoom-out').onclick=()=>zoom(1/1.4);
-$('fit').onclick=fit;
+$('fit').onclick=()=>{manualCamera();fit();};
 $('focus-scene').onclick=()=>{
   halt();travel=null;focusStop();
 };
@@ -900,6 +927,7 @@ map.addEventListener('pointermove',event=>{
   if(!old)return;
   const [oldX,oldY]=old,{clientX:x,clientY:y}=event;
   if(!dragged&&Math.hypot(x-oldX,y-oldY)<3&&touches.size===1)return;
+  if(!dragged)manualCamera();
   dragged=true;map.classList.add('dragging');
   touches.set(event.pointerId,[x,y]);
   if(touches.size>1){
@@ -918,7 +946,7 @@ map.addEventListener('pointermove',event=>{
 function hitRoute(x,y){
   let best=13,index=-1;
   legs.forEach((line,i)=>{
-    const count=Math.min(220,Math.max(8,Math.round(line.slice(1).reduce((sum,[lon,lat],j)=>sum+Math.hypot((lon-line[j][0])*aspect,lat-line[j][1]),0)*camera.s/10)));
+    const count=Math.min(220,Math.max(8,Math.round(metricsForLeg(line).screenDistance*camera.s/10)));
     for(let n=1;n<=count;n++){
       const [px,py]=point(routePosition(line,n/(count+1)).xy),distance=Math.hypot(px-x,py-y);
       if(distance<best){best=distance;index=i+1;}

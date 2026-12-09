@@ -1,6 +1,6 @@
 const cachePrefix='huellas-'+new URL(self.registration.scope).pathname+'-';
-const version=cachePrefix+'v23';
-const assets=['./','./style.css?v=23','./data.js?v=23','./atlas.js?v=23','./geography.js?v=23','./regions.js?v=23','./places.js?v=23','./discoveries.js?v=23','./relieve.webp?v=23','./ibm-plex-sans.woff2','./scenes.js?v=23','./mini-escenas.js?v=23','./movimientos.js?v=23','./actores.js?v=23','./tela.js?v=23','./app.js?v=23','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
+const version=cachePrefix+'v24';
+const assets=['./','./style.css?v=24','./data.js?v=24','./atlas.js?v=24','./geography.js?v=24','./regions.js?v=24','./places.js?v=24','./discoveries.js?v=24','./relieve.webp?v=24','./ibm-plex-sans.woff2','./scenes.js?v=24','./mini-escenas.js?v=24','./movimientos.js?v=24','./actores.js?v=24','./tela.js?v=24','./camara.js?v=24','./app.js?v=24','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 for(let number=1;number<=35;number++){
   const file=String(number).padStart(2,'0')+'.webp';
   assets.push('./estampas/'+file,'./mini-escenas/'+file);

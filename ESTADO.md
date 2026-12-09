@@ -78,3 +78,10 @@
 
 - Por petición de Francisco, en Belén también se mueven los pliegues ocres del hombro y la manga de José. El recorte lógico está limitado a la tela: las manos, la cara y la silueta conservan los píxeles originales y no se superponen imágenes.
 - Se mantuvo el movimiento azul de María y su reproducción sin conexión. No se modificaron las otras estampas, el mapa ni la pausa de Belén.
+
+
+## Recorrido continuo y huellas agrupadas · v24 · 2026-12-09 · Bruno
+
+- Los marcadores agrupados ya no muestran números: usan huellas como los demás. Al tocarlos conservan el menú con todas sus paradas. Los números siguen en el progreso general y en la lista.
+- Reproducción: una cámara continua se aleja para mostrar cada tramo, mantiene el mapa abierto mientras aparecen las huellas y se acerca progresivamente a la parada. Al llegar no se dispara un segundo zoom brusco. Se conservan la duración de las paradas, las 35 estampas, las ubicaciones y sus mini escenas.
+- El control manual de cámara detiene la reproducción; pausa y reanudación del botón conservan el punto del tramo. Las transiciones automáticas usan un zoom más moderado en tramos cortos cuando el dispositivo pide Reducir movimiento.

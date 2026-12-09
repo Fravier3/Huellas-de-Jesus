@@ -1,0 +1,40 @@
+const discoveryTypes=[
+ {id:'all',label:'Todas'},
+ {id:'water',label:'Agua'},
+ {id:'places',label:'Lugares'},
+ {id:'routes',label:'Caminos'}
+];
+
+const discoveries=[
+ {id:'tiberias',region:'galilea',type:'water',name:'El lago de los tres nombres',place:'Mar de Galilea',coords:[35.603,32.798],
+  fact:'Mar de Galilea, mar de Tiberíades y lago de Genesaret son nombres del mismo lago de agua dulce. Compáralo con el mar Muerto, al otro lado del Jordán.',
+  question:'¿Qué otro nombre usa Lucas para este lago?',options:['Genesaret','Mar Muerto','Mediterráneo'],answer:0,
+  source:['NASA Earth Observatory','https://eol.jsc.nasa.gov/Collections/EarthObservatory/articles/SeaOfGalileeNorthernIsrael.htm'],art:32},
+ {id:'shore',region:'galilea',type:'places',name:'Un desayuno junto a la orilla',place:'Ribera de Galilea',coords:[35.551,32.875],
+  fact:'Juan cuenta que los discípulos encontraron pan y pescado sobre las brasas al volver a tierra. El encuentro ocurre después de la Resurrección.',
+  question:'¿Con qué comida los recibió Jesús?',options:['Uvas y miel','Pan y pescado','Aceitunas y dátiles'],answer:1,passage:'Juan 21:1-14',art:23},
+ {id:'jacob',region:'samaria',type:'water',name:'El pozo de Jacob',place:'Balata, al este de Nablus · Samaria',coords:[35.2853,32.2095],
+  fact:'De Judea rumbo a Galilea, Jesús se sentó junto al pozo de Jacob, cerca de Sicar, y pidió de beber. Una petición cotidiana dio paso al diálogo sobre el agua viva.',
+  question:'¿Con quién habló Jesús junto al pozo?',options:['Un pescador','Un recaudador','Una mujer samaritana'],answer:2,passage:'Juan 4:4-26',art:9},
+ {id:'sycamore',region:'judea',type:'places',name:'El árbol de Zaqueo',place:'Jericó',coords:[35.462,31.873],
+  fact:'La multitud le estorbaba la vista. Zaqueo corrió más adelante y se subió a un sicómoro para ver a Jesús pasar.',
+  question:'¿A qué árbol subió Zaqueo?',options:['A un olivo','A un sicómoro','A una palmera'],answer:1,passage:'Lucas 19:1-10',art:16},
+ {id:'bethphage',region:'judea',type:'routes',name:'Por dónde entró a Jerusalén',place:'Ladera oriental del monte de los Olivos',coords:[35.256,31.773],
+  fact:'Mateo sitúa el comienzo de la entrada cerca de Betfagé. Desde allí Jesús mandó a dos discípulos a buscar los animales antes de entrar a la ciudad.',
+  question:'¿A cuántos discípulos envió por delante?',options:['A dos','A cinco','A doce'],answer:0,passage:'Mateo 21:1-11',art:17},
+ {id:'emmaus',region:'judea',type:'routes',name:'El camino de Emaús',place:'Noroeste de Jerusalén · sitio propuesto',coords:[35.152,31.843],
+  fact:'El relato dice que dos discípulos reconocieron a Jesús al partir el pan. Se han propuesto varias ubicaciones para Emaús, por eso el punto del mapa es orientativo.',
+  question:'¿En qué momento lo reconocieron?',options:['Al cruzar el Jordán','Al salir del Templo','Al partir el pan'],answer:2,passage:'Lucas 24:13-35',art:22},
+ {id:'temple',region:'judea',type:'places',name:'Un niño entre los maestros',place:'Templo de Jerusalén',coords:[35.235,31.780],
+  fact:'Lucas cuenta que María y José encontraron a Jesús en el Templo entre maestros. Él los escuchaba y les hacía preguntas.',
+  question:'¿Qué edad tenía Jesús en ese episodio?',options:['Doce años','Siete años','Treinta años'],answer:0,passage:'Lucas 2:41-52',art:5},
+ {id:'banias',region:'cesarea',type:'places',name:'Cesarea de Filipo, al pie del Hermón',place:'Zona de Banias',coords:[35.693,33.247],
+  fact:'Cesarea de Filipo quedaba al pie del monte Hermón. En esta región Jesús preguntó a sus discípulos quién decían ellos que era él.',
+  question:'¿Quién respondió que era el Mesías?',options:['Andrés','Pedro','Mateo'],answer:1,passage:'Mateo 16:13-20',art:14},
+ {id:'tyre',region:'fenicia',type:'routes',name:'Un encuentro fuera de Galilea',place:'Región de Tiro y Sidón',coords:[35.201,33.274],
+  fact:'Mateo sitúa este encuentro en la región de Tiro y Sidón. Una mujer cananea se acercó a Jesús para pedirle ayuda para su hija.',
+  question:'¿Por quién pidió ayuda la mujer?',options:['Por su madre','Por su hermana','Por su hija'],answer:2,passage:'Mateo 15:21-28'},
+ {id:'flight',region:'egipto',type:'routes',name:'La ruta del refugio',place:'Sinaí · punto de orientación',coords:[33.88,31.13],
+  fact:'Mateo narra que José salió de noche con María y el niño. El relato identifica Egipto como destino, sin detallar el itinerario ni la ciudad donde vivieron.',
+  question:'¿En qué país se refugió la familia?',options:['En Egipto','En Siria','En Grecia'],answer:0,passage:'Mateo 2:13-15',art:3}
+];

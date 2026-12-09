@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f6ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Huellas">
+<meta name="description" content="Explora los lugares y episodios de la vida de Jesús en un mapa bíblico interactivo.">
+<title>Huellas de Jesús · Mapa bíblico</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=16">
+<script src="data.js?v=16" defer></script>
+<script src="geography.js?v=16" defer></script>
+<script src="regions.js?v=16" defer></script>
+<script src="places.js?v=16" defer></script>
+<script src="discoveries.js?v=16" defer></script>
+<script src="atlas.js?v=16" defer></script>
+<script src="scenes.js?v=16" defer></script>
+<script src="app.js?v=16" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Huellas de Jesús, inicio"><span class="brand-icon" data-icon="steps"></span><span>Huellas de Jesús</span></a>
+  <nav class="section-nav" aria-label="Secciones">
+    <button id="mode-route" type="button" aria-pressed="true"><span data-icon="steps"></span>Trayectoria</button>
+    <button id="mode-regions" type="button" aria-pressed="false"><span data-icon="compass"></span>Explorar regiones</button>
+  </nav>
+  <button class="about" id="about" type="button"><span data-icon="info"></span><span>Sobre el mapa</span></button>
+</header>
+<main>
+  <div class="view-head">
+    <h1 id="view-title">Trayectoria de Jesús</h1>
+    <span id="view-caption">De Belén al monte de los Olivos</span>
+  </div>
+  <section class="workspace" aria-label="Mapa y recorrido">
+    <div class="map" id="map" data-mode="route">
+      <canvas id="atlas" aria-hidden="true"></canvas>
+      <canvas id="water-surface" aria-hidden="true"></canvas>
+      <canvas id="live-trail" aria-hidden="true"></canvas>
+      <div class="model-tether" id="model-tether" aria-hidden="true" hidden></div>
+      <div class="map-diorama" id="model-panel" hidden>
+        <button class="map-scene-photo" id="map-scene-open" type="button" aria-label="Ampliar escena de la parada">
+          <img id="map-scene-image" width="620" height="414" alt="" decoding="async">
+          <span class="map-scene-expand" data-icon="fit"></span>
+        </button>
+      </div>
+      <div id="markers" class="markers" aria-label="Paradas del mapa"></div>
+      <div id="live-walker" class="live-walker" aria-hidden="true" data-icon="steps" hidden></div>
+      <div id="arrival" class="arrival" hidden><span id="arrival-place"></span><strong id="arrival-title"></strong></div>
+      <div class="map-key" id="map-key"><span data-icon="steps"></span><span id="map-key-text">Ruta ilustrativa</span><span class="route-border-key">Límites aprox.</span></div>
+      <div class="scene-controls" id="scene-controls">
+        <button id="focus-scene" type="button"><span data-icon="cube"></span>Enfocar parada</button>
+        <button id="read-stop" type="button"><span data-icon="book"></span>Ver relato</button>
+      </div>
+      <div class="compass" aria-hidden="true"><b>N</b><span data-icon="compass"></span></div>
+      <div class="map-tools" aria-label="Controles del mapa">
+        <button id="zoom-in" type="button" aria-label="Acercar" title="Acercar" data-icon="plus"></button>
+        <button id="zoom-out" type="button" aria-label="Alejar" title="Alejar" data-icon="minus"></button>
+        <button id="fit" type="button" aria-label="Ver mapa completo" title="Ver mapa completo" data-icon="fit"></button>
+      </div>
+      <div class="map-scale" id="scale" aria-hidden="true"></div>
+      <div class="player" id="player">
+        <button id="play" class="play" type="button"><span data-icon="play"></span><span id="play-text">Reproducir</span></button>
+        <div class="scrubber"><label for="progress" id="progress-label">Recorrido <span><b id="progress-index">1</b> / <span id="progress-total"></span></span></label><input type="range" id="progress" min="0" value="0" step="1"></div>
+        <button id="speed" type="button" aria-label="Cambiar velocidad" title="Cambiar velocidad">1×</button>
+        <button id="stop-mode" type="button" aria-label="Pausa en cada parada" aria-pressed="false" title="Pausa en cada parada" data-icon="flag"></button>
+      </div>
+    </div>
+    <a class="map-scroll-cue" href="#route-panel">Detalles de la parada <span aria-hidden="true">↓</span></a>
+    <aside class="story" id="route-panel" aria-label="Detalles de la parada">
+      <div class="phase-select"><label for="phase">Etapa del recorrido</label><select id="phase"></select><span data-icon="chevron"></span></div>
+      <div class="story-body" id="story-body">
+      <article class="event" aria-live="polite">
+        <div class="event-meta"><span id="event-index"></span><span id="event-location"></span></div>
+        <h2 id="event-title"></h2>
+        <button class="scene" id="scene" type="button" aria-label="Ampliar ilustración">
+          <img id="scene-image" width="620" height="408" alt="">
+          <span class="scene-zoom" data-icon="fit"></span>
+        </button>
+        <p id="event-description"></p>
+        <button class="historical-context-link" id="open-historical-context" type="button" hidden>Ver entorno histórico <span data-icon="compass"></span></button>
+        <div class="event-company" id="event-company" hidden>
+          <h3>Quiénes aparecen en el relato</h3>
+          <p id="event-company-text"></p>
+        </div>
+        <p id="event-note" class="event-note" hidden></p>
+        <div id="event-links" class="event-links"></div>
+      </article>
+      <section class="itinerary" aria-labelledby="itinerary-title">
+        <h3 id="itinerary-title">Paradas de la etapa</h3>
+        <ol id="stops"></ol>
+      </section>
+      </div>
+      <div class="story-nav"><button id="prev" type="button"><span data-icon="left"></span>Anterior</button><button id="next" type="button">Siguiente<span data-icon="right"></span></button></div>
+    </aside>
+    <aside class="story region-panel" id="region-panel" aria-label="Regiones y episodios" hidden>
+      <div class="phase-select region-select"><label for="region-select">Seleccionar región</label><select id="region-select"></select><span data-icon="chevron"></span></div>
+      <div class="phase-select place-select" id="place-select-wrap" hidden>
+        <label for="place-select">Pueblo, ciudad o lugar</label>
+        <select id="place-select"></select><span data-icon="chevron"></span>
+      </div>
+      <div class="explore-tools">
+        <div class="discovery-count"><span id="discovery-count"></span><button id="discover-random" type="button"><span data-icon="shuffle"></span>Sorpréndeme</button></div>
+        <div class="discovery-filters" id="discovery-filters" aria-label="Filtrar curiosidades"></div>
+      </div>
+      <div class="story-body region-body" id="region-body">
+        <article class="discovery-card" id="discovery-card" hidden>
+          <p id="discovery-place" class="region-location"></p>
+          <h2 id="discovery-name"></h2>
+          <p id="discovery-fact"></p>
+          <div class="discover-links"><a id="discovery-source" target="_blank" rel="noopener noreferrer"></a><button id="discovery-stop" type="button" hidden>Ir a la parada</button></div>
+          <fieldset class="discovery-quiz"><legend id="discovery-question"></legend><div id="discovery-options"></div><p id="discovery-feedback" role="status"></p></fieldset>
+          <button id="discovery-back" type="button">Volver a la región</button>
+        </article>
+        <article aria-live="polite" class="region-summary" id="region-summary">
+          <span id="region-location" class="region-location"></span>
+          <h2 id="region-name">Regiones del siglo I</h2>
+          <p id="region-description">Toca una región para ver sus episodios o abre uno de los puntos de curiosidad.</p>
+          <p id="region-precision" class="region-precision" hidden></p>
+          <a id="region-reference" class="region-reference" target="_blank" rel="noopener noreferrer" hidden></a>
+        </article>
+        <div id="region-episodes" class="region-episodes"></div>
+      </div>
+    </aside>
+  </section>
+  <footer><span>Relieve: Mapzen / SRTM · Costas y lagos: Natural Earth</span><button id="footer-about" type="button">Cómo leer el mapa</button></footer>
+</main>
+<dialog id="about-dialog">
+ <form method="dialog"><button class="close" aria-label="Cerrar" data-icon="close"></button></form>
+ <h2>Sobre el mapa</h2>
+ <p>Las 35 paradas siguen una secuencia que combina Mateo, Marcos, Lucas, Juan y Hechos. Las notas indican cuándo el texto fija el orden y cuándo distintos Evangelios no permiten fijarlo con precisión. Los primeros discípulos y la elección de los Doce son momentos distintos. Cada parada enlaza con la Sagrada Biblia, versión oficial de la Conferencia Episcopal Española.</p>
+ <p>Las huellas conectan lugares de referencia. Los trazados, las ubicaciones marcadas como aproximadas y la secuencia entre relatos son ilustrativos. En la infancia, las huellas representan los desplazamientos de la familia.</p>
+ <p>Las ilustraciones de las paradas son interpretaciones artísticas, no retratos ni reconstrucciones históricas exactas. Toca la ilustración del mapa para ampliarla. En el mapa puedes arrastrar, ampliar y tocar un lugar. Cuando varios episodios comparten un punto, selecciona el que quieras leer.</p>
+ <p>En «Explorar regiones», toca los puntos redondos para descubrir curiosidades y responder preguntas. Las líneas discontinuas muestran límites regionales aproximados del siglo I y se ven también en «Trayectoria». En Egipto y Samaría, los puntos de ciudades y yacimientos llevan su propia referencia. Las líneas finas y los sectores punteados sirven para orientarse: no son límites de barrios, nomos ni fronteras antiguas exactas. El relieve, las costas y los cursos de agua usan datos geográficos actuales; la costa y el delta del siglo I no eran idénticos a los de hoy. Los tonos de arena, roca y vegetación ilustran el paisaje.</p>
+ <div class="map-sources"><a href="https://penelope.uchicago.edu/Josephus/war-3.html" target="_blank" rel="noopener">Samaría según Josefo</a><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17A3*.html" target="_blank" rel="noopener">Egipto según Estrabón</a><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Relieve de Mapzen</a><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a><a href="https://etc.usf.edu/maps/pages/10400/10496/10496.htm" target="_blank" rel="noopener">Mapa histórico de referencia</a></div>
+</dialog>
+<dialog id="scene-dialog" aria-labelledby="scene-title">
+ <form method="dialog"><button class="close" aria-label="Cerrar ilustración" data-icon="close"></button></form>
+ <img id="scene-large" alt="">
+ <h2 id="scene-title"></h2>
+</dialog>
+<dialog id="group-dialog">
+ <form method="dialog"><button class="close" aria-label="Cerrar" data-icon="close"></button></form>
+ <h2>Paradas en esta zona</h2><div id="group-stops"></div>
+</dialog>
+</body>
+</html>

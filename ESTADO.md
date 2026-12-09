@@ -1,0 +1,31 @@
+# Huellas de Jesús
+
+## 9 de diciembre de 2026: revisión bíblica sin dividir el recorrido
+
+- Se conservan las 35 estampas, sus identificadores, las huellas, las regiones y el orden del recorrido de Belén a la Ascensión.
+- La estampa 16 identifica la elección formal de los Doce apóstoles (Lucas 6,12–16; Marcos 3,13–19). No se confunde con los primeros discípulos de Juan 1.
+- Se aclara que Caná y Samaría cuentan con discípulos, pero Juan no afirma que los Doce ya estuvieran constituidos. No se afirma que Marcos y Lucas dieran dos fechas distintas para el llamado de los pescadores.
+- El Sermón del Monte se distingue del sermón paralelo de la llanura: la posición relativa a la elección no se presenta como explícita en Mateo.
+- El envío de los Doce, su regreso antes de la multiplicación y la Última Cena quedan después de la elección. Comprobar con `node tests/orden-biblico.cjs`.
+- La edición bíblica es la Sagrada Biblia de la Conferencia Episcopal Española. Mantener separadas la evidencia textual y la reconstrucción del trayecto geográfico.
+
+### Ajuste del título
+
+- La estampa 16 ahora se titula «Jesús completa el grupo de los Doce apóstoles». Ya estaba después de la samaritana. No se añadió ninguna estampa ni se cambió el orden, el mapa o la explicación bíblica.
+
+## Cartografía y escenas del mapa · v15
+
+- Egipto y Samaría tienen zonas de orientación y puntos históricos separados. No se afirma que sean límites antiguos exactos ni que Jesús haya visitado todos los sitios. Los cauces del Nilo son referencias modernas.
+- «Ver entorno histórico» abre el mapa regional desde las escenas de Egipto y Samaría. Se preservan íntegros los datos, el orden y las 35 estampas.
+- La tarjeta flotante en las paradas usa la ilustración original WebP y un movimiento suave de cámara, sin red adicional. La colocación evita huellas, marcadores y controles; la preferencia de reducir movimiento se respeta.
+- Se renovó el agua con someros, tonos distintos para lagos y mar y reflejos suaves; se precargan los mismos recursos en el service worker v15.
+
+## Migración a GitHub Pages · 2026-12-09 · Bruno
+
+- Stack: HTML, CSS, JavaScript, Canvas y PWA; contenido y recursos estáticos.
+- Preparada una copia de v15 sin archivos de configuración del alojamiento anterior. Se conserva la publicación privada original.
+- No cambian las estampas ni el recorrido. Los descubrimientos locales son independientes entre dominios.
+- Para probar: ejecuta los dos comandos de README.md. Siguiente paso: verificar el resultado de GitHub Pages y la URL final cuando se active la publicación.
+- Diseño de publicación: mapa principal ocupa cerca del 80% de la primera pantalla en dos tamaños de iPhone emulado. Los detalles quedan al bajar, o al tocar «Ver relato». Escritorio conserva panel lateral. CSS propio sin añadir dependencias.
+- Nuevo ícono de huellas en 3D cinematográfico y variantes iOS/Android; no se usa pixel art.
+- Preparado v16: precaché aislado por subdirectorio, iconos y comprobaciones de PWA. La versión de ChatGPT no se modificó.

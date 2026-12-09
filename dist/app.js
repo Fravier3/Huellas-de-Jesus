@@ -20,12 +20,12 @@ const icons={
 function icon(name){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';}
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon);});
 const map=$('map'),canvas=$('atlas'),ctx=canvas.getContext('2d');
-const mapSceneImage=$('map-scene-image');
+const mapSceneImage=$('map-scene-image'),mapSceneMotion=$('map-scene-motion');
 const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d');
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=18';
+relief.src='./relieve.webp?v=19';
 const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -508,7 +508,9 @@ function layoutModel(){
   const {x:left,y:top}=best;
   modelPanel.style.width=width+'px';modelPanel.style.height=height+'px';
   modelPanel.style.transform='translate('+left+'px,'+top+'px)';
+  const geometryChanged=!modelPosition||best.width!==modelPosition.width||best.height!==modelPosition.height;
   modelPosition=best;
+  if(geometryChanged)sizeSceneMotion(mapSceneMotion,modelPosition,mapSceneImage);
   refreshModel();
 }
 function refreshModel(){
@@ -516,12 +518,20 @@ function refreshModel(){
   const item=miniScenes.get(events[selected].art);
   if(!item||mapSceneImage.dataset.src===item.src)return;
   delete modelPanel.dataset.ready;
+  mapSceneMotion.replaceChildren();
+  delete mapSceneMotion.dataset.label;
   modelPanel.dataset.motion=item.motion;
   mapSceneImage.dataset.src=item.src;
   mapSceneImage.src=item.src;
 }
 mapSceneImage.addEventListener('load',()=>{
-  if(mapSceneImage.naturalWidth>0)modelPanel.dataset.ready='true';
+  const current=miniScenes.get(events[selected].art);
+  if(!current||!mapSceneImage.naturalWidth||mapSceneImage.dataset.src!==current.src)return;
+  // El número se deriva del archivo asociado al ID estable, no del orden mostrado.
+  const number=Number(current.src.match(/(\d+)\.webp$/)[1]);
+  if(modelPosition)sizeSceneMotion(mapSceneMotion,modelPosition,mapSceneImage);
+  renderSceneMotion(mapSceneMotion,sceneMotion[number],mapSceneImage.src);
+  modelPanel.dataset.ready='true';
 });
 mapSceneImage.addEventListener('error',()=>delete modelPanel.dataset.ready);
 if('IntersectionObserver' in window){

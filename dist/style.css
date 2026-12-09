@@ -86,54 +86,30 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;pa
 .map{isolation:isolate}
 .markers{z-index:4}
 .map-tools,.compass,.map-key,.scene-controls,.arrival,.player,.map-scale{z-index:5}
-/* Mini escenas transparentes: no son tarjetas ni bloquean gestos del mapa. */
+/* Escenas del camino: el movimiento va sobre la parte correspondiente de la imagen. */
 .map-diorama{position:absolute;z-index:3;left:0;top:0;pointer-events:none;isolation:isolate}
 .map-diorama:not([data-ready="true"]){visibility:hidden}
-.map-diorama img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px #172e2359);transform-origin:50% 70%}
-.mini-fx{position:absolute;opacity:0;display:block}
-.map-diorama[data-motion="fishing"] img{animation:mini-boat 3.9s ease-in-out infinite}
-.map-diorama[data-motion="storm"] img{animation:mini-boat-storm 3.2s ease-in-out infinite}
-.map-diorama:is([data-motion="company"],[data-motion="prayer"]) img{animation:mini-breathe 5.8s ease-in-out infinite}
-.map-diorama[data-motion="ascend"] img{animation:mini-rise 6s ease-in-out infinite}
-.map-diorama:is([data-motion="water"],[data-motion="fishing"],[data-motion="storm"]) .mini-fx{
-  width:44%;height:13%;left:27%;bottom:17%;border:1.2px solid #d7f8e9;border-radius:50%;animation:mini-ripple 3s ease-out infinite;z-index:-1
-}
-.map-diorama[data-motion="fishing"] .mini-fx:last-child{
-  width:6%;height:8%;left:68%;bottom:25%;border:0;border-radius:50% 45% 10% 40%;background:#c6edef;
-  z-index:0;animation:mini-splash 3.2s ease-out infinite
-}
-.map-diorama:is([data-motion="sand"],[data-motion="breeze"],[data-motion="crosses"]) .mini-fx{
-  left:34%;top:56%;width:37%;height:1.5px;border-radius:50%;
-  background:linear-gradient(90deg,transparent,#f8dda2,transparent);
-  animation:mini-wind 3.3s ease-out infinite
-}
-.map-diorama[data-motion="breeze"] .mini-fx{width:24%;top:48%;background:linear-gradient(90deg,transparent,#fff0c2,transparent)}
-.map-diorama[data-motion="crosses"] .mini-fx{top:72%;left:28%;width:32%;background:linear-gradient(90deg,transparent,#fcdfa4,transparent)}
-.map-diorama:is([data-motion="glow"],[data-motion="prayer"],[data-motion="radiance"]) .mini-fx{
-  left:46%;top:43%;width:8%;aspect-ratio:1;border-radius:50%;background:#fff2a8;box-shadow:0 0 10px 3px #f6d37f;
-  mix-blend-mode:screen;animation:mini-glint 4.8s ease-in-out infinite
-}
-.map-diorama[data-motion="prayer"] .mini-fx{left:67%;top:31%;width:3%;background:#fce8b3}
-.map-diorama[data-motion="radiance"] .mini-fx{width:13%;left:42%;top:32%}
-.map-diorama[data-motion="embers"] .mini-fx{
-  left:48%;top:58%;width:3px;height:3px;border-radius:50%;background:#ffcf7d;box-shadow:0 0 5px #ff9c3d;
-  animation:mini-ember 2.4s ease-out infinite
-}
-.map-diorama .mini-fx:nth-of-type(2){animation-delay:-1.1s;translate:7px 3px}
-.map-diorama .mini-fx:nth-of-type(3){animation-delay:-2s;translate:-5px -3px}
-.map-diorama.mini-offscreen :is(img,.mini-fx){animation-play-state:paused}
-@keyframes mini-boat{0%,100%{transform:translateY(.5%) rotate(-2deg)}50%{transform:translateY(-3%) rotate(2deg)}}
-@keyframes mini-boat-storm{0%,100%{transform:translateY(2%) rotate(-4deg)}50%{transform:translateY(-4%) rotate(4deg)}}
-@keyframes mini-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.024,1.036)}}
-@keyframes mini-rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-5%)}}
-@keyframes mini-ripple{0%{transform:scale(.7);opacity:0}28%{opacity:.56}100%{transform:scale(1.5);opacity:0}}
-@keyframes mini-splash{0%,62%,100%{opacity:0;transform:translate(0,0) scale(.45)}72%{opacity:.85;transform:translate(4px,-10px) scale(.6)}88%{opacity:0;transform:translate(10px,0) scale(.4)}}
-@keyframes mini-wind{0%{transform:translate(-20%);opacity:0}26%{opacity:.73}90%,100%{transform:translate(50%,-6px);opacity:0}}
-@keyframes mini-glint{0%,100%{opacity:0;transform:scale(.55)}48%{opacity:.55;transform:scale(1)}}
-@keyframes mini-ember{0%{opacity:0;transform:translate(0,0)}25%{opacity:.85}100%{opacity:0;transform:translate(8px,-27px)}}
-/* Las mini escenas tienen un ajuste propio; no cambia el movimiento del resto de la app. */
-.map.mini-motion-off .map-diorama :is(img,.mini-fx){animation:none!important;transform:none}
-.map.mini-motion-off .map-diorama .mini-fx{display:none}
+.mini-visual{position:absolute;inset:0;transform-origin:50% 68%}
+.map-diorama img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px #172e2359)}
+.mini-diagram{position:absolute;inset:0;margin:auto;overflow:visible;color:#f3e6c3}
+.map-diorama[data-motion="fishing"] .mini-visual{animation:mini-boat 4.4s ease-in-out infinite}
+.map-diorama[data-motion="storm"] .mini-visual{animation:mini-boat-storm 3.5s ease-in-out infinite}
+.mini-actor{animation-duration:var(--seconds,3s);animation-delay:var(--delay,0s);animation-iteration-count:infinite}
+.actor-patch{transform-box:view-box;transform-origin:var(--ax) var(--ay);animation-name:actor-patch;animation-timing-function:ease-in-out}
+.actor-stream{stroke-dasharray:11 17;animation-name:actor-stream;animation-timing-function:linear}
+.actor-ripple{transform-box:fill-box;transform-origin:center;animation-name:actor-ripple;animation-timing-function:ease-out}
+.actor-drift{transform-box:view-box;animation-name:actor-drift;animation-timing-function:ease-out}
+.actor-glint{transform-box:fill-box;transform-origin:center;animation-name:actor-glint;animation-timing-function:ease-in-out}
+@keyframes mini-boat{0%,100%{transform:translateY(.5%) rotate(-1.8deg)}50%{transform:translateY(-2.5%) rotate(1.8deg)}}
+@keyframes mini-boat-storm{0%,100%{transform:translateY(1%) rotate(-3deg)}50%{transform:translateY(-3%) rotate(3deg)}}
+@keyframes actor-patch{0%,100%{transform:none}48%{transform:translate(var(--sx),var(--sy)) rotate(var(--angle))}}
+@keyframes actor-stream{from{stroke-dashoffset:0;opacity:.93}to{stroke-dashoffset:-112;opacity:.93}}
+@keyframes actor-ripple{0%{transform:scale(.5);opacity:0}23%{opacity:.76}100%{transform:scale(1.48);opacity:0}}
+@keyframes actor-glint{0%,100%{opacity:.05;transform:scale(.65)}47%{opacity:.86;transform:scale(1.22)}}
+@keyframes actor-drift{0%,100%{opacity:0;transform:translate(0,0)}20%{opacity:.9}65%{opacity:.52}99%{transform:translate(var(--sx),var(--sy));opacity:0}}
+.map-diorama.mini-offscreen :is(.mini-visual,.mini-actor){animation-play-state:paused}
+.map.mini-motion-off .map-diorama :is(.mini-visual,.mini-actor){animation:none!important;transform:none}
+.map.mini-motion-off .map-diorama .mini-diagram{display:none}
 .mini-motion-setting{display:flex;align-items:center;gap:.65rem;min-height:44px;width:fit-content;font-weight:650;cursor:pointer}
 .mini-motion-setting input{inline-size:1.25rem;block-size:1.25rem;accent-color:#244a3f;margin:0}
 .historical-context-link{margin-top:10px;display:inline-flex;align-items:center;gap:7px;background:#e8efe3;color:#244a3f;border:1px solid #c8d9c5;border-radius:8px;min-height:40px;padding:6px 10px;font-size:14px;font-weight:700}

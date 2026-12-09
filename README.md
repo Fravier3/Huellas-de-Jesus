@@ -1,6 +1,6 @@
 # Huellas de Jesús
 
-Mapa interactivo con 35 estampas en un solo recorrido, de Belén a la Ascensión. Incluye referencias bíblicas, un modo para explorar las regiones históricas y 35 mini escenas sin fondo al llegar a cada parada, aparte de las estampas del relato. Las divisiones dibujadas son referencias de orientación, no fronteras arqueológicas exactas.
+Mapa interactivo con 35 estampas en un solo recorrido, de Belén a la Ascensión. Incluye referencias bíblicas, un modo para explorar las regiones históricas y 35 Escenas del camino animadas y sin fondo al llegar a cada parada, aparte de las estampas del relato. Las divisiones dibujadas son referencias de orientación, no fronteras arqueológicas exactas.
 
 ## Desarrollo
 
@@ -16,6 +16,7 @@ Abre `http://127.0.0.1:8765/`. El modo sin conexión se activa bajo HTTPS en el 
 node tests/orden-biblico.cjs
 node tests/mapa-contexto.cjs
 node tests/mini-escenas.cjs
+node tests/movimientos-y-orilla.cjs
 node tests/pages-pwa.cjs
 ```
 

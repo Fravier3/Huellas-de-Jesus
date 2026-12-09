@@ -43,3 +43,10 @@
 - Por petición de Francisco, las mini escenas se animan por defecto aun si el sistema tiene Reducir movimiento activado. Los otros movimientos de la app no cambian.
 - «Sobre el mapa → Animar mini escenas» permite apagarlas para ese dispositivo, con preferencia local que persiste al volver a abrir. Se conservan los 35 dibujos, los relatos y el orden.
 - La estampa 23 se tituló «Pedro reconoce a Jesús como el Hijo de Dios» y distingue explícitamente Mateo 16,13–20 de la presentación por Andrés en Juan 1,40–42. Solo se cambió el texto de esa estampa, no su posición ni sus ilustraciones.
+
+## Escenas del camino con movimiento interno · v19 · 2026-12-09 · Bruno
+
+- Cada escena tiene efectos localizados: en Caná cae el vino, en los Reyes ondea la ropa y en Zaqueo se mueven las ramas. Se conserva asimismo el oleaje de la pesca y la arena de Egipto. Las WebP y las estampas originales no se volvieron a generar.
+- Cafarnaúm (#13) y el llamado a Mateo (#15) usan anclajes ilustrativos en tierra cerca de la costa. No se movieron las cinco paradas dibujadas sobre el lago con episodios relacionados con el agua. No cambió el orden.
+- Ajuste propio «Sobre el mapa → Animar escenas del camino», activado incluso con Reducir movimiento en el sistema, y pausa cuando el mapa no está a la vista. Los efectos también están disponibles sin conexión.
+- Verificar con `node tests/movimientos-y-orilla.cjs` y las pruebas anteriores. Siguiente paso: comprobar la animación en un iPhone físico.

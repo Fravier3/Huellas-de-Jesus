@@ -26,6 +26,7 @@ jobs:
           node tests/orden-biblico.cjs
           node tests/mapa-contexto.cjs
           node tests/mini-escenas.cjs
+          node tests/movimientos-y-orilla.cjs
           node tests/pages-pwa.cjs
       - uses: actions/upload-pages-artifact@v4
         with:

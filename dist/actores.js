@@ -1,0 +1,44 @@
+/* Actores SVG ligeros sobre la ilustración original. Se dibuja solo la parada visible. */
+const miniSvgNs='http://www.w3.org/2000/svg';
+function miniSvg(name,attributes={}){
+  const element=document.createElementNS(miniSvgNs,name);
+  for(const [key,value] of Object.entries(attributes))element.setAttribute(key,String(value));
+  return element;
+}
+function renderSceneMotion(layer,recipe,source){
+  if(!recipe){layer.replaceChildren();delete layer.dataset.label;return;}
+  const defs=miniSvg('defs');
+  const actors=[];
+  for(const [i,fx] of recipe.effects.entries()){
+    const {kind,d,x,y,dx=0,dy=0,r,rx,ry,angle=0,color='#fff5dc',width=1.5,seconds=3,delay=-i*.28}=fx;
+    let actor;
+    if(kind==='patch'){
+      const id='actor-mask-'+i;
+      const clip=miniSvg('clipPath',{id});
+      clip.append(miniSvg('path',{d,'clip-rule':'evenodd'}));defs.append(clip);
+      const cropped=miniSvg('g',{'clip-path':'url(#'+id+')'});
+      cropped.append(miniSvg('image',{href:source,x:0,y:0,width:100,height:100,preserveAspectRatio:'none'}));
+      actor=miniSvg('g');actor.append(cropped);
+      actor.style.setProperty('--ax',x+'%');actor.style.setProperty('--ay',y+'%');
+      actor.style.setProperty('--angle',angle+'deg');
+    }else if(kind==='stream'){
+      actor=miniSvg('path',{d,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round',pathLength:100});
+    }else if(kind==='ripple'){
+      actor=miniSvg('ellipse',{cx:x,cy:y,rx,ry,fill:'none',stroke:color,'stroke-width':width});
+    }else if(kind==='glint'||kind==='drift'){
+      actor=miniSvg('circle',{cx:x,cy:y,r,fill:color});
+    }else continue;
+    actor.setAttribute('class','mini-actor actor-'+kind);
+    actor.style.setProperty('--sx',dx+'%');actor.style.setProperty('--sy',dy+'%');
+    actor.style.setProperty('--seconds',seconds+'s');actor.style.setProperty('--delay',delay+'s');
+    actors.push(actor);
+  }
+  layer.dataset.label=recipe.label;
+  layer.replaceChildren(defs,...actors);
+}
+function sizeSceneMotion(layer,panel,image){
+  if(!image.naturalWidth||!image.naturalHeight)return;
+  const scale=Math.min(panel.width/image.naturalWidth,panel.height/image.naturalHeight);
+  layer.style.width=(image.naturalWidth*scale).toFixed(2)+'px';
+  layer.style.height=(image.naturalHeight*scale).toFixed(2)+'px';
+}

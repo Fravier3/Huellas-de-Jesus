@@ -10,7 +10,7 @@ const atlasLabels = [
 // Longer legs use illustrative waypoints tied to both stops. This keeps the
 // recorded intermediate places when artwork IDs and stop numbers differ.
 const westHillRoute = [[35.23,31.91],[35.21,32.06],[35.26,32.29],[35.24,32.53]];
-const judeanHillRoute = [[35.574,32.88],[35.40,32.65],...westHillRoute.slice().reverse()];
+const judeanHillRoute = [[35.568,32.892],[35.49,32.875],[35.40,32.65],...westHillRoute.slice().reverse()];
 const via = {
   '31:3': [[35.03,31.69],[34.8,31.54],[34.51,31.48],[34.29,31.32],[34.05,31.19]],
   '3:4': [[34.05,31.2],[34.29,31.35],[34.53,31.55],[34.65,31.72],[34.72,31.98],[34.87,32.27],[35.06,32.51]],

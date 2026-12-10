@@ -662,16 +662,16 @@ const sceneMotion = {
     ]
   },
   "28": {
-    "label": "El ramo de palma se balancea al paso",
+    "label": "La gente recibe a Jesús con ramos de palma",
     "effects": [
       {
         "kind": "patch",
-        "d": "M48 3 L57 3 L65 7 L69 17 L69 22 L66 22 L62 18 L56 13 L49 10 Z",
-        "x": 68,
-        "y": 23,
+        "d": "M4 28 Q2 18 9 12 L15 10 Q18 18 10 26 L6 29 Z",
+        "x": 6,
+        "y": 29,
         "dx": 1.3,
         "dy": -0.7,
-        "angle": 8,
+        "angle": 3,
         "seconds": 3.1
       }
     ]

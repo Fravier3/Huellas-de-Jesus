@@ -26,7 +26,7 @@ const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d')
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=27';
+relief.src='./relieve.webp?v=28';
 const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -337,6 +337,7 @@ function routePosition(line,ratio){
     remaining-=lengths[i];
   }
 }
+const sandalPrint=new Path2D('M-.8 .6C-1.8-.4-2-2.5-1.1-3.3C.1-4.1 1.8-3.7 1.8-2.2C1.9-.7 1 .2 .8 .8ZM-.8 1.4Q0 1.1 .9 1.6Q1.4 3.6 .1 3.7Q-1.2 3.6-.8 1.4Z');
 function foot(x,y,angle,size,color,target=ctx){
   target.save();target.translate(x,y);target.rotate(angle+Math.PI/2);target.scale(size,size);target.fillStyle=color;
   for(const [dx,dy,tilt] of [[-2,1,-.24],[2,-2,.24]]){
@@ -392,6 +393,33 @@ function drawHistoricZones(area,showLabels){
   }
   ctx.restore();
 }
+// Fine mineral grain follows map coordinates and blends with the elevation raster.
+let mineralPattern;
+function drawMineralGrain(){
+  const detail=Math.min(1,Math.max(0,camera.s/fitScale-1));
+  if(!detail)return;
+  if(!mineralPattern){
+    const tile=document.createElement('canvas');
+    tile.width=tile.height=128;
+    const brush=tile.getContext('2d');
+    const grains=brush.createImageData(128,128);
+    for(let y=0;y<128;y++)for(let x=0;x<128;x++){
+      const i=(y*128+x)*4;
+      const fleck=waterSeed(x,y)*.6+waterSeed((x>>1),(y>>1))*.4;
+      const value=Math.round(255*fleck);
+      grains.data.set([value,value,value,255],i);
+    }
+    brush.putImageData(grains,0,0);
+    mineralPattern=ctx.createPattern(tile,'repeat');
+  }
+  const scale=Math.max(.25,camera.s/650);
+  const [x,y]=point([35,32]);
+  ctx.save();
+  ctx.translate(x,y);ctx.scale(scale,scale);
+  ctx.fillStyle=mineralPattern;ctx.globalCompositeOperation='soft-light';
+  ctx.globalAlpha=.22*detail;
+  ctx.fillRect(-x/scale,-y/scale,w/scale,h/scale);ctx.restore();
+}
 function drawAtlas(){
   atlasLabelBounds=[];
   ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
@@ -404,6 +432,7 @@ function drawAtlas(){
     const [rx,ry]=point([left,top]);
     ctx.drawImage(relief,rx,ry,(right-left)*aspect*camera.s,(top-bottom)*camera.s);
   }
+  drawMineralGrain();
   const historic=historicalArea();
   if(historic?.id==='egipto'&&typeof egyptNileLines!=='undefined'){
     ctx.save();
@@ -482,7 +511,11 @@ function paintTravel(){
   const [x,y]=point(xy);
   const narrow=w<700;
   const visible=point=>point[0]>-18&&point[0]<w+18&&point[1]>-18&&point[1]<h+18;
-  walker.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%) rotate('+(angle+Math.PI/2)+'rad)';
+  const tangentSpan=.5/travel.steps;
+  const behind=point(routePosition(line,Math.max(0,travel.amount-tangentSpan)).xy);
+  const ahead=point(routePosition(line,Math.min(1,travel.amount+tangentSpan)).xy);
+  const heading=Math.hypot(ahead[1]-behind[1],ahead[0]-behind[0])>.01?Math.atan2(ahead[1]-behind[1],ahead[0]-behind[0]):angle;
+  walker.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%) rotate('+(heading+Math.PI/2)+'rad)';
   liveContext.lineCap='round';liveContext.lineJoin='round';
   liveContext.beginPath();
   liveContext.moveTo(...point(line[0]));
@@ -494,14 +527,20 @@ function paintTravel(){
   liveContext.strokeStyle='#ae5c27';
   liveContext.lineWidth=narrow?2.4:1.8;
   liveContext.stroke();
-  const length=metricsForLeg(line).screenDistance*camera.s;
-  const count=Math.min(128,Math.floor(length/(narrow?18:20)));
+  const count=travel.steps;
   for(let step=1;step<=count;step++){
     const ratio=step/(count+1);
     if(ratio>travel.amount)break;
     const stepAt=routePosition(line,ratio);
     const coords=point(stepAt.xy);
-    if(visible(coords))foot(coords[0],coords[1],stepAt.angle,narrow?1.52:1.23,'#753d24',liveContext);
+    if(!visible(coords))continue;
+    const side=step%2===0?1:-1;
+    liveContext.save();
+    liveContext.translate(...coords);liveContext.rotate(stepAt.angle+Math.PI/2);
+    liveContext.translate(side*2.5,0);liveContext.scale(side*(narrow?1.2:1),narrow?1.2:1);
+    liveContext.fillStyle='#693a23';
+    liveContext.fill(sandalPrint);
+    liveContext.restore();
   }
 }
 function groupMarkers(){
@@ -549,7 +588,7 @@ function layoutModel(){
   modelPanel.hidden=arrival.hidden=!visible;
   map.classList.toggle('at-stop',visible);
   if(!visible){modelPosition=null;syncFabricMotion();return;}
-  const width=Math.min(196,Math.max(selected<2?150:114,w*.35)),height=Math.round(width*.72);
+  const width=Math.min(246,h*.51,Math.max(142,w*.47)),height=Math.round(width*.72);
   const candidateOffsets=[
     [30,25],[-width-30,25],[30,-height-23],[-width-30,-height-23],
     [-width/2,-height-34],[-width/2,34],[42,-height/2],[-width-42,-height/2]
@@ -871,7 +910,8 @@ function walk(){
     const wide=distance<.004?{...from}:legCamera(line,from,to);
     const zoomSpan=Math.max(0,Math.log(Math.max(from.s,to.s)/wide.s));
     const duration=Math.max(3000,Math.min(5300,3000+distance*1250+zoomSpan*260));
-    travel={index:selected,amount:0,elapsed:0,duration,from,wide,to};
+    const steps=Math.min(128,Math.max(1,Math.round(distance*wide.s/10)));
+    travel={index:selected,amount:0,elapsed:0,duration,from,wide,to,steps};
     layoutModel();
     paintTravel();
   }

@@ -103,8 +103,8 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;pa
 .actor-ripple{transform-box:fill-box;transform-origin:center;animation-name:actor-ripple;animation-timing-function:ease-out}
 .actor-drift{transform-box:view-box;animation-name:actor-drift;animation-timing-function:ease-out}
 .actor-glint{transform-box:fill-box;transform-origin:center;animation-name:actor-glint;animation-timing-function:ease-in-out}
-@keyframes mini-boat{0%,100%{transform:translateY(.5%) rotate(-1.8deg)}50%{transform:translateY(-2.5%) rotate(1.8deg)}}
-@keyframes mini-boat-storm{0%,100%{transform:translateY(1%) rotate(-3deg)}50%{transform:translateY(-3%) rotate(3deg)}}
+@keyframes mini-boat{0%,100%{transform:translateY(.6%) rotate(-.8deg)}25%{transform:translateY(-1.1%) rotate(-1.6deg)}50%{transform:translateY(-2.1%) rotate(.45deg)}75%{transform:translateY(-.35%) rotate(1.5deg)}}
+@keyframes mini-boat-storm{0%,100%{transform:translateY(.8%) rotate(-1.5deg)}22%{transform:translateY(-1.2%) rotate(-3.2deg)}47%{transform:translateY(-3.2%) rotate(1deg)}73%{transform:translateY(.4%) rotate(2.6deg)}}
 @keyframes actor-patch{0%,100%{transform:none}48%{transform:translate(var(--sx),var(--sy)) rotate(var(--angle))}}
 @keyframes actor-stream{from{stroke-dashoffset:0;opacity:.93}to{stroke-dashoffset:-112;opacity:.93}}
 @keyframes actor-ripple{0%{transform:scale(.5);opacity:0}23%{opacity:.76}100%{transform:scale(1.48);opacity:0}}
@@ -386,4 +386,12 @@ dialog{
 }
 @media(max-width:700px) and (orientation:portrait){
  .map{height:calc(100vh - 176px);height:clamp(350px,calc(100svh - 176px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),930px)}
+}
+
+.event #event-description{line-height:1.65;max-inline-size:62ch}
+.itinerary{border-top:1px solid var(--line);margin-block-start:18px;padding-block-start:16px}
+.itinerary .stop{position:relative;padding-block:10px;line-height:1.35}
+.itinerary .stop[aria-current=true]{box-shadow:inset 3px 0 #94603e;background:#f2ecdc}
+@media(min-width:540px) and (max-width:820px){
+ .itinerary ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}
 }

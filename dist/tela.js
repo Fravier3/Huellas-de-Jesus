@@ -40,7 +40,8 @@ function fabricPixels(source,w,h,recipe){
   return (target,phase)=>{
     const sin=Math.sin(phase),cos=Math.cos(phase);
     for(const p of selected){
-      const {x,y,i,gain,c,s}=p, wave=sin*c+cos*s;
+      const {x,y,i,gain,c,s}=p, primary=sin*c+cos*s, lag=cos*c-sin*s,
+        wave=.82*primary+.18*(2*primary*lag);
       const xx=clamp(x+wave*gain*recipe.dx*w/100,0,w-2.001);
       const yy=clamp(y+wave*gain*recipe.dy*h/100,0,h-2.001);
       const ix=Math.floor(xx),iy=Math.floor(yy),f=xx-ix,t=yy-iy;
@@ -83,7 +84,7 @@ function createFabricMotion(canvas,image){
   function prepare(spec){
     setActive(false);change=null;
     if(!spec||!ctx||!image.naturalWidth)return;
-    const w=Math.min(image.naturalWidth,280),h=Math.round(w*image.naturalHeight/image.naturalWidth);
+    const w=Math.min(image.naturalWidth,448),h=Math.round(w*image.naturalHeight/image.naturalWidth);
     canvas.width=w;canvas.height=h;
     try{
       ctx.drawImage(image,0,0,w,h);

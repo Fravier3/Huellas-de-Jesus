@@ -104,3 +104,9 @@
 - Se quitó del mapa el bloque superior de leyenda y acciones. «Ver relato» queda al lado del título, fuera del mapa, y lleva el foco al relato de la parada activa. «Enfocar parada» sigue disponible desde ese relato y vuelve a centrar el mapa.
 - La leyenda de la ruta ilustrativa y los límites aproximados se consulta en «Sobre el mapa». El mapa conserva el título de la parada activa, mini escenas, animación del agua, pasos y controles de recorrido.
 - Probados Nazaret, el salto al relato y la vuelta a la parada en cuatro tamaños de pantalla con Chromium y sin conexión en móvil emulado. Siguiente paso: confirmar el espacio ganado en el iPhone físico.
+
+## Relieve, caminata y lectura · v28 · 2026-12-10
+
+- El relieve incorpora un grano mineral anclado a las coordenadas que gana detalle al acercar la cámara. Las escenas aprovechan más espacio, la tela se anima a mayor resolución y las barcas suben, giran y bajan en fases distintas.
+- El trayecto en reproducción alterna huellas de sandalia en posiciones fijas por tramo y suaviza los cambios de dirección. El itinerario destaca la parada seleccionada y usa dos columnas en pantallas de ancho intermedio.
+- Pasaron las seis pruebas del repositorio y la prueba de reproducción, llegada y apertura del relato en Chromium a 390 × 844, 844 × 390 y 1024 × 768. Pendiente la comprobación en Safari físico.

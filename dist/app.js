@@ -26,7 +26,7 @@ const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d')
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=29';
+relief.src='./relieve.webp?v=30';
 const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -892,12 +892,62 @@ function legCamera(line,from,to){
     s:scale
   };
 }
+const narrator=new Audio();
+const voiceOn=$('voice-on'),listenStop=$('listen-stop');
+let spokenIndex=-1,voiceToken=0;
+try{voiceOn.checked=localStorage.getItem('huellas-voz')!=='off';}catch{}
+function pauseVoice(){
+  voiceToken++;
+  narrator.onended=null;
+  narrator.pause();
+  listenStop.textContent='Escuchar relato';
+}
+function speakStop(onFinish){
+  pauseVoice();
+  const token=voiceToken;
+  if(spokenIndex!==selected||narrator.ended||narrator.error){
+    narrator.src='./narracion/'+String(selected+1).padStart(2,'0')+'.mp3';
+    spokenIndex=selected;
+  }
+  $('voice-status').textContent='';
+  listenStop.textContent='Pausar relato';
+  narrator.onended=()=>{
+    if(token!==voiceToken)return;
+    pauseVoice();
+    if(onFinish)onFinish();
+  };
+  narrator.play().catch(()=>{
+    if(token!==voiceToken)return;
+    halt();
+    $('voice-status').textContent='Audio en pausa. Toca Escuchar relato para intentarlo de nuevo.';
+  });
+}
+function finishStop(){
+  if(selected===last||stopAtArrival){
+    arrivalPaused=selected!==last;
+    halt();return;
+  }
+  wait=setTimeout(walk,voiceOn.checked?500:stopHoldTime());
+}
+listenStop.onclick=()=>{
+  const wasSpeaking=!narrator.paused;
+  halt();
+  if(!wasSpeaking)speakStop(null);
+};
+voiceOn.onchange=()=>{
+  try{localStorage.setItem('huellas-voz',voiceOn.checked?'on':'off');}catch{}
+  if(!playing||travel)return;
+  clearTimeout(wait);
+  if(voiceOn.checked)speakStop(finishStop);
+  else{pauseVoice();finishStop();}
+};
 function updatePlay(){
   const mode=playing?'pause':selected===last?'restart':'play';
   $('play').firstElementChild.innerHTML=icon(mode);
   $('play-text').textContent=playing?'Pausar':selected===last?'Reiniciar':arrivalPaused?'Continuar':'Reproducir';
 }
 function halt(){
+  pauseVoice();
   playing=false;clearTimeout(wait);cancelAnimationFrame(raf);updatePlay();
 }
 function walk(){
@@ -942,19 +992,19 @@ function arrive(){
   travel=null;
   // Already centered on the next stop; no second zoom or recentering snap.
   select(selected+1);
-  if(selected===last||stopAtArrival){
-    arrivalPaused=selected!==last;
-    halt();return;
-  }
-  wait=setTimeout(walk,stopHoldTime());
+  if(voiceOn.checked)speakStop(finishStop);
+  else finishStop();
 }
 function jump(index){
+  spokenIndex=-1;
   arrivalPaused=false;halt();travel=null;select(index,true);
 }
 $('play').addEventListener('click',()=>{
   if(playing){halt();return;}
-  if(selected===last){travel=null;select(0);fit();}
+  if(selected===last&&!(spokenIndex===last&&narrator.currentTime>0&&!narrator.ended)){travel=null;select(0,true);}
+  const resumeWalk=arrivalPaused;
   arrivalPaused=false;playing=true;updatePlay();
+  if(voiceOn.checked&&!travel&&!resumeWalk){speakStop(finishStop);return;}
   if(!travel&&selected===0&&map.classList.contains('at-stop'))wait=setTimeout(walk,stopHoldTime());
   else walk();
 });
@@ -1224,6 +1274,7 @@ function changeMode(next){
   savedCameras[mode]={...camera};mode=next;
   markerLayer.replaceChildren();markerCache.clear();
   const browsing=next==='regions';
+  voiceOn.parentElement.hidden=browsing;
   map.dataset.mode=next;
   markerLayer.setAttribute('aria-label',browsing?'Regiones y curiosidades':'Paradas del mapa');
   $('mode-route').setAttribute('aria-pressed',String(!browsing));

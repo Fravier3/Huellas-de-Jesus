@@ -12,20 +12,20 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=29">
-<script src="data.js?v=29" defer></script>
-<script src="geography.js?v=29" defer></script>
-<script src="regions.js?v=29" defer></script>
-<script src="places.js?v=29" defer></script>
-<script src="discoveries.js?v=29" defer></script>
-<script src="atlas.js?v=29" defer></script>
-<script src="scenes.js?v=29" defer></script>
-<script src="mini-escenas.js?v=29" defer></script>
-<script src="movimientos.js?v=29" defer></script>
-<script src="actores.js?v=29" defer></script>
-<script src="tela.js?v=29" defer></script>
-<script src="camara.js?v=29" defer></script>
-<script src="app.js?v=29" defer></script>
+<link rel="stylesheet" href="style.css?v=30">
+<script src="data.js?v=30" defer></script>
+<script src="geography.js?v=30" defer></script>
+<script src="regions.js?v=30" defer></script>
+<script src="places.js?v=30" defer></script>
+<script src="discoveries.js?v=30" defer></script>
+<script src="atlas.js?v=30" defer></script>
+<script src="scenes.js?v=30" defer></script>
+<script src="mini-escenas.js?v=30" defer></script>
+<script src="movimientos.js?v=30" defer></script>
+<script src="actores.js?v=30" defer></script>
+<script src="tela.js?v=30" defer></script>
+<script src="camara.js?v=30" defer></script>
+<script src="app.js?v=30" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -40,6 +40,7 @@
   <div class="view-head" id="view-head" data-mode="route">
     <h1 id="view-title" tabindex="-1">Trayectoria de Jesús</h1>
     <span id="view-caption">De Belén al monte de los Olivos</span>
+    <label class="voice-switch"><input id="voice-on" type="checkbox" checked> Narrar</label>
     <button id="read-stop" class="read-stop" type="button"><span data-icon="book" aria-hidden="true"></span>Ver relato</button>
   </div>
   <section class="workspace" aria-label="Mapa y recorrido">
@@ -83,6 +84,8 @@
           <span class="scene-zoom" data-icon="fit"></span>
         </button>
         <p id="event-description"></p>
+        <button class="story-refocus" id="listen-stop" type="button">Escuchar relato</button>
+        <span id="voice-status" role="status"></span>
         <div class="event-actions">
           <button class="historical-context-link" id="open-historical-context" type="button" hidden>Ver entorno histórico <span data-icon="compass"></span></button>
           <button class="story-refocus" id="focus-scene" type="button"><span data-icon="fit" aria-hidden="true"></span>Enfocar parada</button>
@@ -146,6 +149,7 @@
  <p>Las huellas conectan lugares de referencia. Los trazados, las ubicaciones marcadas como aproximadas y la secuencia entre relatos son ilustrativos. En la infancia, las huellas representan los desplazamientos de la familia.</p>
  <p>Las ilustraciones de las paradas son interpretaciones artísticas, no retratos ni reconstrucciones históricas exactas. Al llegar a una parada aparece una escena del camino en el mapa. La estampa grande del relato se puede ampliar al tocarla. En el mapa puedes arrastrar, ampliar y tocar un lugar. Si al tocar una huella aparecen varias paradas juntas, elige la que quieras leer.</p>
  <p>En «Explorar regiones», toca los puntos redondos para descubrir curiosidades y responder preguntas. Las líneas discontinuas muestran límites regionales aproximados del siglo I y se ven también en «Trayectoria». En Egipto y Samaría, los puntos de ciudades y yacimientos llevan su propia referencia. Las líneas finas y los sectores punteados sirven para orientarse: no son límites de barrios, nomos ni fronteras antiguas exactas. El relieve, las costas y los cursos de agua usan datos geográficos actuales; la costa y el delta del siglo I no eran idénticos a los de hoy. Los tonos de arena, roca y vegetación ilustran el paisaje.</p>
+ <p>Narración generada con <a href="https://elevenlabs.io" rel="noopener">ElevenLabs</a>.</p>
  <div class="map-sources"><a href="https://penelope.uchicago.edu/Josephus/war-3.html" target="_blank" rel="noopener">Samaría según Josefo</a><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17A3*.html" target="_blank" rel="noopener">Egipto según Estrabón</a><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Relieve de Mapzen</a><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a><a href="https://etc.usf.edu/maps/pages/10400/10496/10496.htm" target="_blank" rel="noopener">Mapa histórico de referencia</a></div>
 </dialog>
 <dialog id="scene-dialog" aria-labelledby="scene-title">

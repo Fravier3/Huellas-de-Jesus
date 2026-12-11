@@ -114,3 +114,6 @@
 ## Entrada en Jerusalén y capas del mapa · v29
 - Jesús lleva las riendas y dos personas lo reciben con palmas. La animación sigue la palma a la izquierda.
 - Las escenas se dibujan encima de los marcadores y debajo de los controles.
+
+## Narración del recorrido · v30
+Las 35 descripciones tienen audio local de Leonardo. Reproducir espera al final del relato y Escuchar relato permite oír la parada por separado. Los MP3 se incluyen en el caché offline con soporte de peticiones por rango.

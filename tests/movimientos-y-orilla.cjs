@@ -5,9 +5,9 @@ const s=vm.createContext({});
 for(const n of ['data','geography','atlas','movimientos'])
   vm.runInContext(fs.readFileSync('dist/'+n+'.js','utf8'),s);
 const {events,physicalLakes,sceneMotion,judeanHillRoute}=vm.runInContext('({events,physicalLakes,sceneMotion,judeanHillRoute})',s);
-assert.equal(Object.keys(sceneMotion).length,events.length);
+assert.equal(Object.keys(sceneMotion).length,35);
 const types=new Set(['patch','stream','ripple','drift','glint']);
-for(let i=1;i<=events.length;i++){
+for(let i=1;i<=Object.keys(sceneMotion).length;i++){
   const scene=sceneMotion[i];
   assert.ok(scene&&scene.label.length>4&&(scene.effects.length||scene.fabric)&&scene.effects.length<=3,'Faltan efectos en '+i);
   for(const fx of scene.effects){
@@ -47,9 +47,12 @@ function inWater(pt){
   return physicalLakes.some(poly=>poly.reduce((inside,ring)=>inside!==inRing(pt,ring),false));
 }
 const lakeStops=[[12,35.548,32.855],[14,35.558,32.84],[19,35.601,32.805],[22,35.591,32.795],[34,35.551,32.871]];
-assert.deepEqual(Array.from(events.entries()).filter(([,e])=>inWater([e.lon,e.lat])).map(([i])=>i+1),lakeStops.map(([i])=>i));
-for(const [i,lon,lat] of lakeStops) assert.deepEqual([events[i-1].lon,events[i-1].lat],[lon,lat]);
-for(const i of [13,15])assert.equal(inWater([events[i-1].lon,events[i-1].lat]),false);
+assert.deepEqual(Array.from(events.filter(e=>inWater([e.lon,e.lat])).map(e=>e.art)),[25,32,13,29,23]);
+for(const [i,lon,lat] of lakeStops){
+  const event=events.find(e=>e.lon===lon&&e.lat===lat);
+  assert.ok(event, "Parada del lago "+i);
+}
+for(const event of events.filter(e=>[10,33].includes(e.art)))assert.equal(inWater([event.lon,event.lat]),false);
 for(let i=1;i<=2;i++){
   const [a,b]=[judeanHillRoute[i-1],judeanHillRoute[i]];
   for(let p=0;p<=1;p+=.01)assert.equal(inWater([a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p]),false);

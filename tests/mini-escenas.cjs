@@ -5,14 +5,14 @@ const crypto=require('node:crypto');
 const ctx=vm.createContext({});
 for(const name of ['data','mini-escenas'])
   vm.runInContext(fs.readFileSync('dist/'+name+'.js','utf8'),ctx);
-const {events,miniScenes}=vm.runInContext('({events,miniScenes})',ctx);
-assert.equal(events.length,35);
-assert.equal(miniScenes.size,35);
-assert.equal(new Set(Array.from(miniScenes.values(),m=>m.src)).size,35);
-assert.equal(fs.readdirSync('dist/mini-escenas').length,35);
+const {events,miniScenes,narrationNumber}=vm.runInContext('({events,miniScenes,narrationNumber})',ctx);
+assert.equal(events.length,41);
+assert.equal(miniScenes.size,41);
+assert.equal(new Set(Array.from(miniScenes.values(),m=>m.src)).size,41);
+assert.equal(fs.readdirSync('dist/mini-escenas').length,41);
 const digests=new Set(), examples=new Map([[4,'sand'],[14,'fishing'],[16,'company'],[30,'prayer'],[31,'crosses']]);
 for(const [i,event] of events.entries()){
-  const n=i+1, scene=miniScenes.get(event.art), p=String(n).padStart(2,'0');
+  const n=narrationNumber.get(event.art), scene=miniScenes.get(event.art), p=String(n).padStart(2,'0');
   assert.equal(scene?.src,'./mini-escenas/'+p+'.webp',event.title);
   if(examples.has(n)) assert.equal(scene.motion,examples.get(n));
   const art=fs.readFileSync('dist/'+scene.src);
@@ -22,7 +22,7 @@ for(const [i,event] of events.entries()){
   assert.ok(art.length<85_000,event.title+' debe mantenerse liviana');
   digests.add(crypto.createHash('sha256').update(art).digest('hex'));
 }
-assert.equal(digests.size,35);
+assert.equal(digests.size,41);
 const html=fs.readFileSync('dist/index.html','utf8');
 assert.ok(html.includes('id="model-panel" aria-hidden="true"'));
 assert.ok(html.includes('id="scene-image"'));
@@ -32,4 +32,4 @@ const css=fs.readFileSync('dist/style.css','utf8');
 assert.ok(css.includes('.map.mini-motion-off .map-diorama'));
 assert.ok(!css.includes('prefers-reduced-motion:reduce'));
 
-console.log('35 mini escenas distintas, transparentes, livianas y vinculadas a su estampa.');
+console.log('41 mini escenas distintas, transparentes, livianas y vinculadas a su estampa.');

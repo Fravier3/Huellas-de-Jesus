@@ -113,8 +113,18 @@ episodeCatalog.push({
 });
 illustrations.push('Andrés lleva a su hermano Simón a conocer a Jesús cerca del Jordán.');
 
+episodeCatalog.push(
+{"art": 36, "phase": 2, "place": "Orilla oriental del mar de Galilea", "title": "Jesús libera al hombre de Gerasa", "lon": 35.674, "lat": 32.816, "description": "Después de calmar la tormenta, Jesús llegó a la otra orilla del lago. Allí liberó a un hombre atormentado por espíritus que se llamaban Legión. El hombre contó por la Decápolis lo que Jesús había hecho por él.", "links": [["Marcos 5,1–20"]], "note": "Marcos sitúa el encuentro al desembarcar. El punto indica una zona aproximada de la orilla oriental, no la ciudad de Gerasa."},
+{"art": 37, "phase": 2, "place": "Orilla occidental del mar de Galilea", "title": "La mujer que toca el manto de Jesús", "lon": 35.529, "lat": 32.876, "description": "De regreso al otro lado del lago, Jesús iba a casa de Jairo. Una mujer que llevaba doce años enferma tocó su manto entre la multitud y quedó curada. Jesús la despidió en paz.", "links": [["Lucas 8,40–48"]], "note": "Marcos y Lucas sitúan la curación en el camino hacia la casa de Jairo. El lugar es aproximado."},
+{"art": 38, "phase": 2, "place": "Orilla occidental del mar de Galilea", "title": "Jesús devuelve la vida a la hija de Jairo", "lon": 35.529, "lat": 32.876, "description": "En casa de Jairo, Jesús tomó a la niña de la mano y le dijo que se levantara. Ella se levantó y Jesús pidió que le dieran de comer. Sus padres quedaron asombrados.", "links": [["Lucas 8,49–56"]], "note": "La escena sigue a la curación de la mujer. Lucas narra después el envío de los Doce. El punto señala un entorno aproximado."},
+{"art": 39, "phase": 2, "place": "Decápolis", "title": "Jesús devuelve el oído a un hombre", "lon": 35.735, "lat": 32.802, "description": "Al atravesar la Decápolis, le llevaron a Jesús a un hombre sordo que apenas podía hablar. Jesús lo apartó de la gente y dijo: «Effetá», que significa «ábrete». El hombre pudo oír y hablar con claridad.", "links": [["Marcos 7,31–37"]], "note": "Marcos sitúa el episodio en el viaje de vuelta hacia el lago, después de Tiro y Sidón. La ubicación del mapa es regional."},
+{"art": 40, "phase": 2, "place": "Entorno de la Decápolis", "title": "Jesús reparte siete panes entre cuatro mil", "lon": 35.761, "lat": 32.758, "description": "Jesús vio que la multitud llevaba tres días con él y tenía hambre. Dio gracias por siete panes y los entregó a sus discípulos para repartirlos. También repartieron unos peces. Comieron unas cuatro mil personas y sobraron siete canastas.", "links": [["Marcos 8,1–10"]], "note": "Marcos lo narra después de la curación en la Decápolis. Su cercanía en el relato orienta esta ubicación aproximada."},
+{"art": 41, "phase": 2, "place": "Betsaida y alrededores", "title": "Jesús devuelve la vista a un ciego en Betsaida", "lon": 35.621, "lat": 32.911, "description": "En Betsaida, Jesús llevó de la mano a un ciego fuera de la aldea. Tras el primer gesto, el hombre veía figuras borrosas. Jesús volvió a ponerle las manos sobre los ojos y el hombre recuperó la vista.", "links": [["Marcos 8,22–26"]], "note": "Marcos lo sitúa después de los siete panes y antes de la confesión de Pedro. El marcador señala el entorno de Betsaida."}
+);
+illustrations.push("Jesús libera al hombre de Gerasa", "La mujer que toca el manto de Jesús", "Jesús devuelve la vida a la hija de Jairo", "Jesús devuelve el oído a un hombre", "Jesús reparte siete panes entre cuatro mil", "Jesús devuelve la vista a un ciego en Betsaida");
+
 // One explicit narrative sequence. IDs stay tied to artwork, scenes, and region links.
-const itinerary = [
+const originalItinerary = [
   1, 2, 31, 3, 4, 5,                     // Infancia
   6, 7, 35, 8, 9,                            // Bautismo y comienzo del ministerio
   25, 10, 32, 33, 26, 12, 11, 13, 27, 28, 29, 14, 30, // Galilea y alrededores
@@ -123,10 +133,34 @@ const itinerary = [
   22, 23, 24                             // Apariciones y Ascensión
 ];
 const episodesByArt = new Map(episodeCatalog.map(episode=>[episode.art,episode]));
+const additionsAfter = new Map([[13,[36,37,38]],[29,[39,40,41]]]);
+const itinerary = originalItinerary.flatMap(art=>[art,...(additionsAfter.get(art)||[])]);
+const narrationNumber = new Map([...originalItinerary,36,37,38,39,40,41].map((art,index)=>[art,index+1]));
 const events = itinerary.map(art=>episodesByArt.get(art));
 
 
 const episodeCompany = {
+  6:'El relato del bautismo menciona a Juan el Bautista. La elección de los Doce ocurre más adelante.',
+  7:'Los relatos del desierto se centran en Jesús. La elección de los Doce ocurre más adelante.',
+  33:'Mateo es llamado en este episodio, antes de la elección de los Doce. El relato menciona también a otros discípulos en la comida, sin enumerarlos.',
+  16:'Lucas menciona a Zaqueo y a la gente que murmuraba. No identifica discípulos presentes.',
+  17:'Jesús envía a dos discípulos por el animal, según Mateo. El relato no da sus nombres.',
+  20:'Juan menciona al discípulo amado junto a la cruz sin dar su nombre. Los relatos de la sepultura identifican a José de Arimatea y Juan menciona también a Nicodemo.',
+  21:'Los relatos del sepulcro nombran a mujeres, entre ellas María Magdalena. Juan narra después la llegada de Pedro y el discípulo amado.',
+  24:'Hechos presenta a los apóstoles con Jesús y enumera a los Once al volver a Jerusalén. Matías se incorpora después.',
+
+  36:"Los discípulos acompañaban a Jesús en la travesía anterior. Marcos no indica quiénes desembarcaron ni si estaban los Doce completos.",
+  37:"Lucas nombra a Pedro en la conversación sobre quién tocó a Jesús. No enumera a los demás.",
+  38:"Pedro, Santiago y Juan entran con Jesús, junto con el padre y la madre de la niña.",
+  39:"Jesús aparta al hombre de la multitud para sanarlo a solas. Marcos no nombra discípulos en esta escena.",
+  40:"Marcos menciona a discípulos que reparten el alimento. No da nombres ni confirma que estuvieran los Doce.",
+  41:"Marcos menciona a los discípulos en la travesía anterior, pero no dice quién acompañó a Jesús fuera de la aldea.",
+  11:'Lucas menciona a los discípulos y a una multitud en el camino a Naín. No enumera a los discípulos.',
+  14:'Mateo menciona a los discípulos y nombra a Simón Pedro, que responde. No enumera a todos los presentes.',
+  15:'Juan menciona a los discípulos. Tomás es el único a quien nombra en la conversación previa al viaje.',
+  29:'Mateo nombra a Pedro y menciona a quienes estaban en la barca. No enumera a todo el grupo.',
+  34:'Marcos menciona a los discípulos junto a Jesús y a una multitud. No da sus nombres.',
+
   35:'Andrés y otro discípulo de Juan. El relato continúa con Simón, Felipe y Natanael.',
   8:'Juan menciona a los discípulos invitados a la boda sin enumerarlos.',
   9:'Juan menciona a los discípulos que fueron al pueblo a comprar comida.',

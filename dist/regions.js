@@ -2,7 +2,7 @@
 // the Jordan are grouped as regions on this map, including the Decapolis.
 const regions=[
  {id:'galilea', name:'Galilea', color:'#709344', label:[35.17,32.88], outline:[[34.88,32.56],[35.18,32.59],[35.56,32.49],[35.56,32.71],[35.66,32.89],[35.59,33.10],[35.49,33.19],[35.30,33.11],[35.08,33.12],[34.94,32.94]],
-  summary:'En Galilea creció Jesús y transcurrió buena parte de su ministerio. Aquí están Nazaret, Caná, Cafarnaúm y el lago de Genesaret.', arts:[4,8,10,11,12,13,23,25,26,27,28,29,30,32,33]},
+  summary:'En Galilea creció Jesús y transcurrió buena parte de su ministerio. Aquí están Nazaret, Caná, Cafarnaúm y el lago de Genesaret.', arts:[4,8,10,11,12,13,23,25,26,27,28,29,30,32,33,37,38,41]},
  {id:'samaria', name:'Samaria', color:'#8875a1', label:[35.11,32.31], outline:[[34.88,32.56],[35.18,32.59],[35.56,32.49],[35.57,32.34],[35.54,32.15],[35.55,32.05],[35.21,32.07],[34.95,32.03],[34.75,32.14]],
   summary:'Entre Galilea y Judea. Acércate a Sebaste, Siquén y el monte Garizín para ubicar el entorno del pozo de Jacob.',
   precision:'Los puntos indican sitios conocidos o tradicionales. Las áreas de entorno son orientativas; no son límites de pueblos del siglo I.',
@@ -12,7 +12,7 @@ const regions=[
  {id:'perea', name:'Perea', color:'#479182', label:[35.77,31.95], outline:[[35.55,32.05],[35.54,32.15],[35.57,32.34],[35.78,32.25],[36.09,32.21],[36.07,31.85],[35.96,31.46],[35.60,31.36],[35.50,31.72],[35.55,31.84]],
   summary:'Al este del Jordán. El recorrido señala la zona tradicional del bautismo de Jesús junto al río y los primeros encuentros con sus discípulos.',arts:[6,35]},
  {id:'decapolis', name:'Decápolis', color:'#657fa5', label:[36.01,32.59], outline:[[35.57,32.34],[35.56,32.49],[35.56,32.71],[35.66,32.89],[35.94,32.98],[36.32,32.96],[36.66,32.72],[36.57,32.42],[36.09,32.21],[35.78,32.25]],
-  summary:'Conjunto de ciudades helenísticas, la mayoría al este del Jordán. Marcos menciona esta región al narrar la curación de un hombre sordo.', arts:[], reference:['Marcos 7,31–37','Marcos 7:31-37']},
+  summary:'Conjunto de ciudades helenísticas, la mayoría al este del Jordán. Marcos menciona la curación de un hombre sordo y el testimonio del hombre liberado al otro lado del lago. Después narra el reparto de los siete panes.', arts:[36,39,40], reference:['Marcos 7,31–37','Marcos 7:31-37']},
  {id:'fenicia', name:'Fenicia', color:'#ab6871', label:[35.33,33.30], outline:[[34.94,32.94],[35.08,33.12],[35.30,33.11],[35.49,33.19],[35.60,33.33],[35.55,33.64],[35.69,34.05],[35.39,34.17],[35.10,33.7]],
   summary:'En la costa al norte de Galilea, Jesús se encontró con una mujer que pidió ayuda para su hija en la región de Tiro y Sidón.', arts:[],reference:['Mateo 15,21–28','Mateo 15:21-28']},
  {id:'cesarea', name:'Cesarea de Filipo', color:'#899252', label:[35.85,33.24], outline:[[35.49,33.19],[35.59,33.10],[35.66,32.89],[35.94,32.98],[36.32,32.96],[36.27,33.46],[36.00,33.60],[35.60,33.33]],

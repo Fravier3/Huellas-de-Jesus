@@ -117,3 +117,6 @@
 
 ## Narración del recorrido · v30
 Las 35 descripciones tienen audio local de Leonardo. Reproducir espera al final del relato y Escuchar relato permite oír la parada por separado. Los MP3 se incluyen en el caché offline con soporte de peticiones por rango.
+
+## Seis milagros y testigos · v31
+El recorrido tiene 41 paradas. Marcos 4–5 guía la secuencia de la tormenta, Gerasa, la mujer que toca el manto y la hija de Jairo. Marcos 7–8 guía la secuencia de Decápolis, los siete panes y Betsaida antes de la confesión de Pedro. Lucas 8,51 identifica a Pedro, Santiago y Juan en casa de Jairo. Los marcadores aproximados y las notas de compañía indican el alcance de cada relato. El audio se vincula al identificador de cada estampa para conservar la narración al insertar paradas.

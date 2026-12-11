@@ -35,6 +35,8 @@ const miniSceneEntries=[
   [22,'breeze'],    // 33 Emaús
   [23,'embers'],    // 34 Encuentro junto al lago
   [24,'ascend'],    // 35 Ascensión
+  [36,'illustration'], [37,'illustration'], [38,'illustration'],
+  [39,'illustration'], [40,'illustration'], [41,'illustration'],
 ];
 const miniScenes=new Map(miniSceneEntries.map(([art,motion],index)=>[art,{
   src:'./mini-escenas/'+String(index+1).padStart(2,'0')+'.webp',motion

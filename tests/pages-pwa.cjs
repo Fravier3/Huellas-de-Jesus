@@ -8,8 +8,9 @@ const worker=fs.readFileSync('dist/sw.js','utf8');
 const manifest=JSON.parse(fs.readFileSync('dist/manifest.webmanifest','utf8'));
 const sandbox=vm.createContext({URL,self:{registration:{scope:base},addEventListener(){}}});
 vm.runInContext(worker+"\nglobalThis.resources=assets; globalThis.cacheId=version;",sandbox);
-assert.equal(sandbox.resources.filter(x=>x.startsWith('./estampas/')).length,35);
-assert.equal(sandbox.resources.filter(x=>x.startsWith('./mini-escenas/')).length,35);
+assert.equal(sandbox.resources.filter(x=>x.startsWith('./estampas/')).length,41);
+assert.equal(sandbox.resources.filter(x=>x.startsWith('./mini-escenas/')).length,41);
+assert.equal(sandbox.resources.filter(x=>x.startsWith('./narracion/')).length,41);
 for(const f of ['mini-escenas','actores','movimientos','tela','camara']) assert.ok(sandbox.resources.some(x=>x.startsWith('./'+f+'.js?v=')));
 const version=sandbox.cacheId.match(/v(\d+)$/)[1];
 assert.equal(manifest.start_url,'./');
@@ -36,4 +37,4 @@ for(const icon of [...manifest.icons,{src:'apple-touch-icon.png',sizes:'180x180'
   assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],dims,icon.src);
   assert.ok(assets.has(new URL(icon.src,base).href),icon.src+' no está en caché');
 }
-console.log('GitHub Pages: rutas relativas, 35 artes, alcance, versiones y cuatro iconos verificados.');
+console.log('GitHub Pages: rutas relativas, 41 artes, alcance, versiones y cuatro iconos verificados.');

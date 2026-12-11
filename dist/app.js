@@ -26,7 +26,7 @@ const waterSurface=$('water-surface'),waterContext=waterSurface.getContext('2d')
 const liveTrail=$('live-trail'),liveContext=liveTrail.getContext('2d'),walker=$('live-walker');
 const relief=new Image();
 relief.onload=()=>paint();
-relief.src='./relieve.webp?v=30';
+relief.src='./relieve.webp?v=31';
 const regionSelect=$('region-select'),modelPanel=$('model-panel'),arrival=$('arrival');
 const progress=$('progress'), phase=$('phase'), group=$('group-dialog'), markerLayer=$('markers');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -906,7 +906,7 @@ function speakStop(onFinish){
   pauseVoice();
   const token=voiceToken;
   if(spokenIndex!==selected||narrator.ended||narrator.error){
-    narrator.src='./narracion/'+String(selected+1).padStart(2,'0')+'.mp3';
+    narrator.src='./narracion/'+String(narrationNumber.get(events[selected].art)).padStart(2,'0')+'.mp3';
     spokenIndex=selected;
   }
   $('voice-status').textContent='';

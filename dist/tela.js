@@ -1,9 +1,10 @@
-/* The two opening scenes deform only mapped fabric in one source image.
+/* Deform only mapped fabric in one source image.
  * No second sleeve, hand, or outline is drawn over the original.
  */
 function fabricPixels(source,w,h,recipe){
   const selected=[];
   const ochre=recipe.palette==='ochre';
+  const rust=recipe.palette==='rust';
   const clip=recipe.clip;
   function inCloth(x,y){
     if(!clip)return true;
@@ -17,7 +18,7 @@ function fabricPixels(source,w,h,recipe){
   const eligible=new Uint8Array(w*h);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     const i=(y*w+x)*4,r=source[i],g=source[i+1],b=source[i+2];
-    const dyed=ochre?(r-g>22&&g-b>8&&r>64):(b-r>14&&b-g>6&&g-r>2);
+    const dyed=rust?(r-g>39&&g-b>5&&r>55):ochre?(r-g>22&&g-b>8&&r>64):(b-r>14&&b-g>6&&g-r>2);
     eligible[i/4]=source[i+3]>246&&dyed&&inCloth(100*x/w,100*y/h)?1:0;
   }
   const fabric=i=>eligible[i/4]===1;
@@ -31,7 +32,7 @@ function fabricPixels(source,w,h,recipe){
       if(fabric(i+(vy*w+ux)*4))neighbours++;
     }
     const feather=Math.max(0,(neighbours/25-.55)/.45);
-    const tone=ochre?(source[i]-source[i+1]-19)/24:(source[i+2]-source[i]-12)/16;
+    const tone=rust?(source[i]-source[i+1]-35)/28:ochre?(source[i]-source[i+1]-19)/24:(source[i+2]-source[i]-12)/16;
     const gain=(1-d)*(1-d)*feather*feather*Math.min(1,tone);
     const phase=v*3.7+u*1.45;
     selected.push({x,y,i,gain,c:Math.cos(phase),s:Math.sin(phase)});

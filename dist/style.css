@@ -401,11 +401,3 @@ dialog{
 .voice-switch[hidden]{display:none}
 #voice-status{font-size:.85rem}
 @media(max-width:380px){.view-head{flex-wrap:wrap}}
-
-/* The new illustrated stops use a gentle entrance motion. */
-@media(prefers-reduced-motion:no-preference){
- .map:not(.mini-motion-off) .map-diorama[data-motion=illustration][data-ready=true] .mini-visual{
-  animation:illustration-arrival .6s ease-out both;
- }
-}
-@keyframes illustration-arrival{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}

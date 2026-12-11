@@ -5,7 +5,7 @@ const s=vm.createContext({});
 for(const n of ['data','geography','atlas','movimientos'])
   vm.runInContext(fs.readFileSync('dist/'+n+'.js','utf8'),s);
 const {events,physicalLakes,sceneMotion,judeanHillRoute}=vm.runInContext('({events,physicalLakes,sceneMotion,judeanHillRoute})',s);
-assert.equal(Object.keys(sceneMotion).length,35);
+assert.equal(Object.keys(sceneMotion).length,events.length);
 const types=new Set(['patch','stream','ripple','drift','glint']);
 for(let i=1;i<=Object.keys(sceneMotion).length;i++){
   const scene=sceneMotion[i];
@@ -64,4 +64,4 @@ for(let i=0;i<pixels.length;i+=4){
   const x=((i/4)%20)*5,y=Math.floor(i/4/20)*5;
   if(x<55||x>95||y<24||y>=66)assert.deepEqual(jose.slice(i,i+4),pixels.slice(i,i+4),'no afecta cuerpo fuera del manto');
 }
-console.log('35 movimientos internos; Cafarnaúm y Mateo en tierra; cinco paradas vinculadas al lago intactas.');
+console.log('41 movimientos internos; Cafarnaúm y Mateo en tierra; cinco paradas vinculadas al lago intactas.');

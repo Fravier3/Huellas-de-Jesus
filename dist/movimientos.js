@@ -857,5 +857,48 @@ const sceneMotion = {
         "delay": 0.5
       }
     ]
+  },
+  "36": {
+    label:'El manto se agita y el agua ondula junto a las rocas',
+    fabric:{palette:'rust',x:16,y:48,rx:16,ry:28,dx:6,dy:4,light:.25,seconds:3.3,clip:[[2,26],[32,26],[29,60],[12,81],[1,80]]},
+    effects:[
+      {kind:'ripple',x:47,y:91,rx:14,ry:1.7,width:.7,color:'#ebf5d7',seconds:2.7},
+      {kind:'ripple',x:58,y:92,rx:9,ry:1.6,width:.55,color:'#d1eee1',seconds:3.1,delay:-1.4}
+    ]
+  },
+  "37": {
+    label:'Se ondulan los pliegues del manto que toca la mujer',
+    fabric:{palette:'rust',x:34,y:53,rx:20,ry:18,dx:9,dy:4,light:.25,seconds:2.8,clip:[[16,34],[32,36],[45,48],[43,57],[24,72],[15,72]]},
+    effects:[
+      {kind:'patch',d:'M8 42 L13 46 L11 62 L7 69 L4 65 Z',x:10,y:46,dx:-1.2,dy:.3,angle:2.5,seconds:3.2}
+    ]
+  },
+  "38": {
+    label:'Se mueven los pliegues de la manta de la niña',
+    fabric:{palette:'ochre',x:54,y:73,rx:15,ry:15,dx:5,dy:4,light:.22,seconds:3.2,clip:[[39,59],[61,60],[66,74],[64,81],[47,90],[40,88]]},
+    effects:[
+      {kind:'patch',d:'M51 80 L58 79 L58 85 L51 89 L49 87 Z',x:53,y:81,dx:.25,dy:1,angle:1.7,seconds:3.2}
+    ]
+  },
+  "39": {
+    label:'Los juncos se mecen y el manto se ondula',
+    fabric:{palette:'rust',x:14,y:52,rx:14,ry:23,dx:5,dy:4,light:.24,seconds:3.7,clip:[[4,27],[22,29],[23,60],[9,78],[1,77]]},
+    effects:[
+      {kind:'patch',d:'M77 70 L77 55 L86 32 L98 22 L100 52 L90 71 Z',x:83,y:69,dx:1.1,dy:.2,angle:3,seconds:3.8}
+    ]
+  },
+  "40": {
+    label:'Se mueve el paño que cuelga de la canasta del pan',
+    fabric:{palette:'rust',x:40,y:44,rx:13,ry:16,dx:4,dy:4,light:.22,seconds:3.5,clip:[[31,30],[46,31],[49,48],[42,63],[28,61]]},
+    effects:[
+      {kind:'patch',d:'M76 76 L84 77 L86 87 L79 91 L76 88 Z',x:79,y:77,dx:.8,dy:.85,angle:4,seconds:3.1}
+    ]
+  },
+  "41": {
+    label:'Se mecen las hojas del olivo y se ondula el manto',
+    fabric:{palette:'rust',x:13,y:55,rx:13,ry:21,dx:6,dy:3,light:.24,seconds:3.4,clip:[[4,28],[23,33],[24,59],[11,76],[1,75]]},
+    effects:[
+      {kind:'patch',d:'M76 40 L82 25 L86 14 L98 17 L100 39 L92 55 L83 51 Z',x:90,y:52,dx:1.15,dy:.2,angle:3,seconds:4.2}
+    ]
   }
 };
